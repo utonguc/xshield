@@ -11,7 +11,7 @@ import { appUrl } from "@/lib/seo";
 
 /*
  * Tanıtım sayfası (pet.xshield.com.tr). Vitrinle aynı görsel dil: krem zemin, mercan,
- * Fredoka başlıklar, kedi-köpek çizimleri. Görseller ürünün gerçek ekran görüntüleri
+ * Baloo 2 başlıklar, kedi-köpek çizimleri. Görseller ürünün gerçek ekran görüntüleri
  * (public/tanitim), örnek "Patiler Petshop" demo mağazasından alındı.
  */
 

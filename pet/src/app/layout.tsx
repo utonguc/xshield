@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/nunito/wght.css";
-import "@fontsource/fredoka/latin-500.css";
-import "@fontsource/fredoka/latin-ext-500.css";
-import "@fontsource/fredoka/latin-600.css";
-import "@fontsource/fredoka/latin-ext-600.css";
+// Başlık fontu Baloo 2: Fredoka'da ş, ğ, İ yoktu (yedek fonttan geliyor, uyumsuz duruyordu).
+import "@fontsource/baloo-2/latin-500.css";
+import "@fontsource/baloo-2/latin-ext-500.css";
+import "@fontsource/baloo-2/latin-600.css";
+import "@fontsource/baloo-2/latin-ext-600.css";
+import "@fontsource/baloo-2/latin-700.css";
+import "@fontsource/baloo-2/latin-ext-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

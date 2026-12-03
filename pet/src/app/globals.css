@@ -3,7 +3,7 @@
 /*
  * xShield Pet görsel dili: krem zemin, mercan (brand), koyu yeşil-mavi (ink),
  * güneş sarısı / nane / gök mavisi / lila pastel vurgular. Başlıklarda yuvarlak
- * hatlı Fredoka, metinde Nunito. Fontlar paket olarak gelir (dış istek yok).
+ * hatlı Baloo 2 (Türkçe harflerin tamamı var), metinde Nunito. Fontlar paket olarak gelir (dış istek yok).
  */
 @theme {
   --color-brand-50: #fff4ef;
@@ -32,7 +32,7 @@
   --color-lilac-100: #eee7fb;
 
   --font-sans: "Nunito Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Fredoka", "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Baloo 2", "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
   --radius-xl: 0.875rem;
 }
 
