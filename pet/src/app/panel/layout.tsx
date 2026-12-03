@@ -19,7 +19,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
-      <aside className="sticky top-0 z-30 border-b border-stone-200 bg-white lg:h-dvh lg:border-r lg:border-b-0">
+      <aside className="sticky top-0 z-30 border-b border-ink/10 bg-white lg:h-dvh lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:px-5 lg:py-5">
           <Logo href="/panel" />
           <div className="min-w-0 text-right lg:mt-4 lg:text-left">
@@ -31,9 +31,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         </div>
         <PanelNav role={me.role} newOrders={newOrders} />
         <div className="hidden px-5 pt-4 lg:absolute lg:bottom-5 lg:block">
-          <p className="truncate text-xs text-stone-500">{me.user.name}</p>
+          <p className="truncate text-xs text-ink/55">{me.user.name}</p>
           <form action={logoutAction}>
-            <button className="mt-1 text-xs font-semibold text-stone-700 hover:text-red-700">Çıkış yap</button>
+            <button className="mt-1 text-xs font-semibold text-ink/75 hover:text-red-700">Çıkış yap</button>
           </form>
         </div>
       </aside>
@@ -45,7 +45,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         )}
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
         <form action={logoutAction} className="px-4 pb-8 text-center lg:hidden">
-          <button className="text-sm font-semibold text-stone-600">Çıkış yap ({me.user.name})</button>
+          <button className="text-sm font-semibold text-ink/65">Çıkış yap ({me.user.name})</button>
         </form>
       </div>
       <NewOrderWatcher initial={newOrders} />

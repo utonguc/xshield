@@ -14,12 +14,12 @@ export function PawIcon({ className = "size-6" }: { className?: string }) {
 
 export function Logo({ href = "/", className = "" }: { href?: string; className?: string }) {
   return (
-    <Link href={href} className={`inline-flex items-center gap-2 font-bold tracking-tight ${className}`}>
-      <span className="grid size-8 place-items-center rounded-xl bg-brand-600 text-white">
+    <Link href={href} className={`group inline-flex items-center gap-2.5 ${className}`}>
+      <span className="grid size-9 -rotate-6 place-items-center rounded-xl bg-brand-500 text-white shadow-[0_2px_0_0_var(--color-brand-700)] transition group-hover:rotate-0">
         <PawIcon className="size-5" />
       </span>
-      <span>
-        xShield <span className="text-brand-600">Pet</span>
+      <span className="font-display text-lg font-semibold">
+        xShield <span className="text-brand-500">Pet</span>
       </span>
     </Link>
   );

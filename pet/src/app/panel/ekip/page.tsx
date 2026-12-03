@@ -20,16 +20,16 @@ export default async function TeamPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Ekip" description="Personel ve kuryeleriniz kendi hesaplarıyla giriş yapar. Kuryeler telefondan /kurye ekranını kullanır." />
-      <div className="card divide-y divide-stone-100">
+      <div className="card divide-y divide-ink/5">
         {members.map((m) => (
           <div key={m.id} className="flex flex-wrap items-center gap-3 px-5 py-3">
             <div className="min-w-48 flex-1">
               <p className="font-medium">
-                {m.name} {m.id === me.user.id && <span className="text-xs text-stone-500">(siz)</span>}
+                {m.name} {m.id === me.user.id && <span className="text-xs text-ink/55">(siz)</span>}
               </p>
-              <p className="text-xs text-stone-500">{[m.email, displayPhone(m.phone)].filter(Boolean).join(" · ")}</p>
+              <p className="text-xs text-ink/55">{[m.email, displayPhone(m.phone)].filter(Boolean).join(" · ")}</p>
             </div>
-            <span className="badge bg-stone-50 text-stone-700 ring-stone-200">{ROLE_LABELS[m.role]}</span>
+            <span className="badge bg-cream/50 text-ink/75 ring-ink/10">{ROLE_LABELS[m.role]}</span>
             {m.role !== "owner" && (
               <div className="flex items-center gap-4">
                 <ResetPassword userId={m.id} />

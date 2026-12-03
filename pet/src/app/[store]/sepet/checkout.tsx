@@ -69,12 +69,12 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
   const payments = cfg.payments;
 
   if (!cart.ready || (cart.items.length > 0 && !quotes))
-    return <p className="py-20 text-center text-stone-500">Sepetiniz yükleniyor…</p>;
+    return <p className="py-20 text-center text-ink/55">Sepetiniz yükleniyor…</p>;
 
   if (cart.items.length === 0)
     return (
       <div className="flex flex-col items-center py-16 text-center">
-        <PawIcon className="size-16 text-stone-300" />
+        <PawIcon className="size-16 text-ink/25" />
         <p className="mt-4 text-lg font-semibold">Sepetiniz boş</p>
         <Link href={cfg.base || "/"} className="btn-primary mt-6">
           Alışverişe başla
@@ -112,18 +112,18 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
   return (
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1fr_24rem]">
       <div className="space-y-6">
-        <section className="rounded-2xl bg-white ring-1 ring-stone-200">
+        <section className="rounded-2xl bg-white ring-1 ring-ink/10">
           <h2 className="px-5 pt-4 font-semibold">Sepetiniz</h2>
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-ink/5">
             {lines.map((l) => (
               <li key={l.variantId} className="flex flex-wrap items-center gap-3 px-5 py-3">
                 <div className="min-w-40 flex-1">
                   <p className="font-medium">{l.q ? `${l.q.productName}${l.q.variantName ? ` · ${l.q.variantName}` : ""}` : l.name}</p>
                   {!l.q && <p className="text-xs text-red-700">Bu ürün artık satışta değil, lütfen sepetten çıkarın.</p>}
                   {l.short && <p className="text-xs text-red-700">Stokta yalnızca {formatQty(l.q!.stockQty, l.unit)} var.</p>}
-                  {l.q && <p className="text-xs text-stone-500">{formatTL(l.q.price)}{l.unit === "kg" ? " / kg" : ""}</p>}
+                  {l.q && <p className="text-xs text-ink/55">{formatTL(l.q.price)}{l.unit === "kg" ? " / kg" : ""}</p>}
                 </div>
-                <div className="flex items-center rounded-xl ring-1 ring-stone-300">
+                <div className="flex items-center rounded-xl ring-1 ring-ink/15">
                   <button
                     type="button"
                     className="px-3 py-1.5"
@@ -138,7 +138,7 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
                   </button>
                 </div>
                 <span className="w-24 text-right font-semibold tabular-nums">{formatTL(l.lineTotal)}</span>
-                <button type="button" onClick={() => cart.remove(l.variantId)} className="text-stone-400 hover:text-red-700" aria-label="Sepetten çıkar">
+                <button type="button" onClick={() => cart.remove(l.variantId)} className="text-ink/40 hover:text-red-700" aria-label="Sepetten çıkar">
                   ✕
                 </button>
               </li>
@@ -146,7 +146,7 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
           </ul>
         </section>
 
-        <section className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
+        <section className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-ink/10">
           <h2 className="font-semibold">Teslimat</h2>
           {cfg.deliveryEnabled && cfg.pickupEnabled && (
             <div className="grid grid-cols-2 gap-2">
@@ -155,14 +155,14 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
                   key={f}
                   type="button"
                   onClick={() => setFulfillment(f)}
-                  className={`rounded-xl px-4 py-3 text-left text-sm ring-1 ${fulfillment === f ? "bg-brand-50 font-semibold ring-2 ring-brand-500" : "ring-stone-300"}`}
+                  className={`rounded-xl px-4 py-3 text-left text-sm ring-1 ${fulfillment === f ? "bg-brand-50 font-semibold ring-2 ring-brand-500" : "ring-ink/15"}`}
                 >
                   {f === "delivery" ? "🛵 Adresime gelsin" : "🏪 Mağazadan alacağım"}
                 </button>
               ))}
             </div>
           )}
-          {fulfillment === "pickup" && cfg.pickupAddress && <p className="rounded-xl bg-stone-50 px-4 py-3 text-sm">Teslim alma adresi: {cfg.pickupAddress}</p>}
+          {fulfillment === "pickup" && cfg.pickupAddress && <p className="rounded-xl bg-cream/50 px-4 py-3 text-sm">Teslim alma adresi: {cfg.pickupAddress}</p>}
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="label" htmlFor="name">
@@ -225,7 +225,7 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
           )}
           <div>
             <label className="label" htmlFor="note">
-              Sipariş notu <span className="font-normal text-stone-400">(isteğe bağlı)</span>
+              Sipariş notu <span className="font-normal text-ink/40">(isteğe bağlı)</span>
             </label>
             <input id="note" className="input" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="Örn. Zili çalmayın, kapıya bırakın" />
           </div>
@@ -233,7 +233,7 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
         </section>
 
-        <section className="space-y-3 rounded-2xl bg-white p-5 ring-1 ring-stone-200">
+        <section className="space-y-3 rounded-2xl bg-white p-5 ring-1 ring-ink/10">
           <h2 className="font-semibold">Ödeme</h2>
           <div className="grid gap-2 sm:grid-cols-3">
             {payments.map((p) => (
@@ -241,40 +241,40 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
                 key={p}
                 type="button"
                 onClick={() => setPayment(p)}
-                className={`rounded-xl px-4 py-3 text-left text-sm ring-1 ${payment === p ? "bg-brand-50 font-semibold ring-2 ring-brand-500" : "ring-stone-300"}`}
+                className={`rounded-xl px-4 py-3 text-left text-sm ring-1 ${payment === p ? "bg-brand-50 font-semibold ring-2 ring-brand-500" : "ring-ink/15"}`}
               >
                 {fulfillment === "pickup" && p === "cash_on_delivery" ? "Mağazada nakit" : fulfillment === "pickup" && p === "card_on_delivery" ? "Mağazada kartla" : PAYMENT_LABELS[p]}
               </button>
             ))}
           </div>
-          {payment === "bank_transfer" && <p className="text-sm text-stone-600">IBAN bilgisi sipariş onay sayfasında gösterilecek.</p>}
+          {payment === "bank_transfer" && <p className="text-sm text-ink/65">IBAN bilgisi sipariş onay sayfasında gösterilecek.</p>}
         </section>
       </div>
 
-      <aside className="h-fit space-y-4 rounded-2xl bg-white p-5 ring-1 ring-stone-200 lg:sticky lg:top-24">
+      <aside className="h-fit space-y-4 rounded-2xl bg-white p-5 ring-1 ring-ink/10 lg:sticky lg:top-24">
         <h2 className="font-semibold">Sipariş özeti</h2>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-stone-600">Ürünler</dt>
+            <dt className="text-ink/65">Ürünler</dt>
             <dd className="tabular-nums">{formatTL(subtotal)}</dd>
           </div>
           {fulfillment === "delivery" && (
             <div className="flex justify-between">
-              <dt className="text-stone-600">Teslimat</dt>
+              <dt className="text-ink/65">Teslimat</dt>
               <dd className="tabular-nums">{zone || !cfg.zones.length ? (fee ? formatTL(fee) : "Ücretsiz") : "Bölge seçin"}</dd>
             </div>
           )}
           {zone?.freeOver != null && subtotal < zone.freeOver && (
             <p className="rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">{formatTL(zone.freeOver - subtotal)} daha ekleyin, teslimat ücretsiz olsun.</p>
           )}
-          <div className="flex justify-between border-t border-stone-200 pt-2 text-lg font-bold">
+          <div className="flex justify-between border-t border-ink/10 pt-2 text-lg font-bold">
             <dt>Toplam</dt>
             <dd className="tabular-nums">{formatTL(total)}</dd>
           </div>
         </dl>
-        {cfg.orderNote && <p className="rounded-xl bg-stone-50 px-3 py-2 text-xs text-stone-600">{cfg.orderNote}</p>}
+        {cfg.orderNote && <p className="rounded-xl bg-cream/50 px-3 py-2 text-xs text-ink/65">{cfg.orderNote}</p>}
         {needsTerms && (
-          <label className="flex items-start gap-2 text-xs text-stone-600">
+          <label className="flex items-start gap-2 text-xs text-ink/65">
             <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5" required />
             <span>
               {cfg.legal.includes("on-bilgilendirme") && (
@@ -295,7 +295,7 @@ export function Checkout({ cfg }: { cfg: CheckoutConfig }) {
           </label>
         )}
         {cfg.legal.includes("kvkk") && (
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-ink/55">
             Kişisel verileriniz{" "}
             <Link href={`${cfg.base}/sayfa/kvkk`} target="_blank" className="underline">
               KVKK Aydınlatma Metni

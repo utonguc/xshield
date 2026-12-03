@@ -43,7 +43,7 @@ export function CopyValue({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <span className="flex items-center gap-2">
-      <code className="rounded-md bg-stone-100 px-2 py-1 font-mono text-xs break-all">{value}</code>
+      <code className="rounded-md bg-cream px-2 py-1 font-mono text-xs break-all">{value}</code>
       <button
         type="button"
         className="shrink-0 text-xs font-medium text-brand-700 hover:underline"

@@ -19,21 +19,21 @@ export function DeliverySettingsForm({
         <input type="checkbox" name="acceptingOrders" defaultChecked={t.acceptingOrders} className="mt-0.5" />
         <span>
           <span className="font-medium">Online sipariş alıyorum</span>
-          <span className="block text-xs text-stone-500">Kapatırsanız vitrin açık kalır ama sipariş verilemez (tatil, yoğunluk vb.).</span>
+          <span className="block text-xs text-ink/55">Kapatırsanız vitrin açık kalır ama sipariş verilemez (tatil, yoğunluk vb.).</span>
         </span>
       </label>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="deliveryEnabled" defaultChecked={t.deliveryEnabled} className="mt-0.5" />
         <span>
           <span className="font-medium">Adrese teslim</span>
-          <span className="block text-xs text-stone-500">Kendi kuryenizle, aşağıda tanımladığınız bölgelere.</span>
+          <span className="block text-xs text-ink/55">Kendi kuryenizle, aşağıda tanımladığınız bölgelere.</span>
         </span>
       </label>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="pickupEnabled" defaultChecked={t.pickupEnabled} className="mt-0.5" />
         <span>
           <span className="font-medium">Gel-al</span>
-          <span className="block text-xs text-stone-500">Müşteri siparişini mağazadan teslim alır.</span>
+          <span className="block text-xs text-ink/55">Müşteri siparişini mağazadan teslim alır.</span>
         </span>
       </label>
       <div className="max-w-xs">

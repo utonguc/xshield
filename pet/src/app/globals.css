@@ -1,19 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * xShield Pet görsel dili: krem zemin, mercan (brand), koyu yeşil-mavi (ink),
+ * güneş sarısı / nane / gök mavisi / lila pastel vurgular. Başlıklarda yuvarlak
+ * hatlı Fredoka, metinde Nunito. Fontlar paket olarak gelir (dış istek yok).
+ */
 @theme {
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-200: #fed7aa;
-  --color-brand-300: #fdba74;
-  --color-brand-400: #fb923c;
-  --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #c2410c;
-  --color-brand-800: #9a3412;
-  --color-brand-900: #7c2d12;
-  --color-ink: #1c1917;
-  --color-paper: #fbf8f4;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-brand-50: #fff4ef;
+  --color-brand-100: #ffe4d8;
+  --color-brand-200: #ffc7b0;
+  --color-brand-300: #ffa17f;
+  --color-brand-400: #fb7a52;
+  --color-brand-500: #f05a30;
+  --color-brand-600: #dc4520;
+  --color-brand-700: #b5361a;
+  --color-brand-800: #8f2d1a;
+  --color-brand-900: #72281a;
+
+  --color-ink: #1f3a36;
+  --color-ink-soft: #3d5a55;
+  --color-paper: #fff8ef;
+  --color-cream: #fdf0dc;
+
+  --color-sun: #ffc94a;
+  --color-sun-100: #fff1c7;
+  --color-mint: #2f8f7a;
+  --color-mint-100: #dcf1ea;
+  --color-sky: #4a9fd0;
+  --color-sky-100: #e1f1fa;
+  --color-lilac: #8e6fd1;
+  --color-lilac-100: #eee7fb;
+
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Fredoka", "Nunito Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
   --radius-xl: 0.875rem;
 }
 
@@ -24,51 +43,67 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
 }
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Pati + kemik deseni (arka planlar için) */
+@utility bg-paws {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23000' fill-opacity='.045'%3E%3Cg transform='translate(14 18) rotate(-18)'%3E%3Cellipse cx='6' cy='9' rx='2.6' ry='3.2'/%3E%3Cellipse cx='11' cy='4.6' rx='2.6' ry='3.3'/%3E%3Cellipse cx='16.6' cy='4.6' rx='2.6' ry='3.3'/%3E%3Cellipse cx='21' cy='9.2' rx='2.6' ry='3.2'/%3E%3Cpath d='M13.8 10.6c-3.2 0-7.6 4.6-7.6 8 0 2.4 1.8 3.6 3.9 3.6 1.5 0 2.5-.8 3.7-.8s2.3.8 3.8.8c2.1 0 3.9-1.2 3.9-3.6 0-3.4-4.4-8-7.7-8Z'/%3E%3C/g%3E%3Cpath transform='translate(70 78) rotate(28)' d='M4 4.6C2.7 2.7 0 3.3 0 5.3c0 1 .6 1.5 1.2 1.5C.6 6.8 0 7.3 0 8.3c0 2 2.7 2.6 4 .7h18c1.3 1.9 4 1.3 4-.7 0-1-.6-1.5-1.2-1.5.6 0 1.2-.5 1.2-1.5 0-2-2.7-2.6-4-.7Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition
     disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
 }
 
 @utility btn-primary {
-    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+  @apply btn bg-brand-500 text-white shadow-[0_3px_0_0_var(--color-brand-700)] hover:bg-brand-600 active:translate-y-px active:shadow-[0_2px_0_0_var(--color-brand-700)];
 }
 
 @utility btn-dark {
-    @apply btn bg-ink text-white hover:bg-stone-800;
+  @apply btn bg-ink text-white shadow-[0_3px_0_0_#10241f] hover:bg-ink-soft active:translate-y-px;
 }
 
 @utility btn-ghost {
-    @apply btn bg-white text-ink ring-1 ring-stone-300 hover:bg-stone-50;
+  @apply btn bg-white text-ink ring-2 ring-ink/10 hover:bg-cream hover:ring-ink/20;
 }
 
 @utility btn-danger {
-    @apply btn bg-white text-red-700 ring-1 ring-red-200 hover:bg-red-50;
+  @apply btn bg-white text-red-700 ring-2 ring-red-200 hover:bg-red-50;
 }
 
 @utility btn-sm {
-    @apply px-3 py-1.5 text-xs;
+  @apply px-3.5 py-1.5 text-xs;
 }
 
 @utility input {
-    @apply block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-ink shadow-xs ring-1 ring-stone-300
-    placeholder:text-stone-400 focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-stone-100;
+  @apply block w-full rounded-2xl border-0 bg-white px-4 py-2.5 text-sm text-ink shadow-xs ring-2 ring-ink/10
+    placeholder:text-ink/40 focus:ring-2 focus:ring-brand-400 focus:outline-none disabled:bg-cream;
 }
 
 @utility label {
-    @apply mb-1.5 block text-sm font-medium text-stone-700;
+  @apply mb-1.5 block text-sm font-bold text-ink-soft;
 }
 
 @utility hint {
-    @apply mt-1 text-xs text-stone-500;
+  @apply mt-1 text-xs text-ink/55;
 }
 
 @utility card {
-    @apply rounded-2xl bg-white ring-1 ring-stone-200;
+  @apply rounded-3xl bg-white ring-1 ring-ink/8;
 }
 
 @utility badge {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset;
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ring-1 ring-inset;
 }
 
 @layer components {
@@ -76,9 +111,28 @@ body {
     @apply w-full text-left text-sm;
   }
   .table-base th {
-    @apply bg-stone-50 px-4 py-2.5 text-xs font-semibold tracking-wide text-stone-500 uppercase;
+    @apply bg-cream/60 px-4 py-2.5 text-xs font-bold tracking-wide text-ink/55 uppercase;
   }
   .table-base td {
-    @apply border-t border-stone-100 px-4 py-3 align-middle;
+    @apply border-t border-ink/6 px-4 py-3 align-middle;
+  }
+}
+
+/* Ürün kartı "sepete ekle" butonu küçük zıplama */
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+}
+.hop:hover {
+  animation: hop 0.45s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hop:hover {
+    animation: none;
   }
 }

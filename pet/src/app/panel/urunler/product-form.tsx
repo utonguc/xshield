@@ -161,7 +161,7 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-semibold">Satış birimleri ve fiyat</h2>
-              <p className="text-xs text-stone-500">Aynı ürünün farklı gramajları (1 kg, 3 kg, 15 kg) veya renk/beden seçenekleri.</p>
+              <p className="text-xs text-ink/55">Aynı ürünün farklı gramajları (1 kg, 3 kg, 15 kg) veya renk/beden seçenekleri.</p>
             </div>
             <div className="flex gap-2">
               <button type="button" className="btn-ghost btn-sm" onClick={() => setP({ ...p, variants: [...p.variants, blankVariant()] })}>
@@ -181,12 +181,12 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
 
           <div className="mt-4 space-y-4">
             {p.variants.map((v, i) => (
-              <fieldset key={v.key} className={`rounded-xl p-4 ring-1 ${v.isActive ? "ring-stone-200" : "bg-stone-50 ring-stone-200"}`}>
+              <fieldset key={v.key} className={`rounded-xl p-4 ring-1 ${v.isActive ? "ring-ink/10" : "bg-cream/50 ring-ink/10"}`}>
                 <div className="mb-3 flex items-center justify-between">
                   <legend className="text-sm font-semibold">
                     {p.variants.length > 1 ? `Seçenek ${i + 1}` : "Fiyat ve stok"}
                     {v.id !== undefined && v.stockQty !== undefined && (
-                      <span className="ml-2 font-normal text-stone-500">
+                      <span className="ml-2 font-normal text-ink/55">
                         · Mevcut stok: {v.stockQty} {v.unit}
                       </span>
                     )}
@@ -280,11 +280,11 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
       <aside className="space-y-6">
         <section className="card space-y-4 p-5">
           <ImagePicker name="image" current={p.imageUrl} label="Ürün görseli" />
-          <label className="flex items-start gap-3 rounded-xl bg-stone-50 p-3 text-sm">
+          <label className="flex items-start gap-3 rounded-xl bg-cream/50 p-3 text-sm">
             <input type="checkbox" name="isPublished" checked={p.isPublished} onChange={(e) => setP({ ...p, isPublished: e.target.checked })} className="mt-0.5" />
             <span>
               <span className="font-medium">Online mağazada göster</span>
-              <span className="block text-xs text-stone-500">Kapalıysa ürün yalnızca kasada satılır.</span>
+              <span className="block text-xs text-ink/55">Kapalıysa ürün yalnızca kasada satılır.</span>
             </span>
           </label>
         </section>

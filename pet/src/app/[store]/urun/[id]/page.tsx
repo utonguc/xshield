@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PawIcon } from "@/components/logo";
+import { PET_ICON, PET_TINT } from "@/components/pets";
 import { PET_TYPE_LABELS } from "@/lib/labels";
 import { getCatalog, getStoreProduct } from "@/lib/storefront";
 import { getStoreBase, getStoreBySlug } from "@/lib/tenant";
@@ -28,11 +28,12 @@ export default async function ProductPage({ params }: PageProps<"/[store]/urun/[
   const p = await getStoreProduct(store.id, id);
   if (!p) notFound();
   const base = await getStoreBase(store.slug);
+  const PetIcon = PET_ICON[p.petType];
   const related = (await getCatalog(store.id, { categoryId: p.categoryId, limit: 9 })).filter((x) => x.id !== p.id).slice(0, 4);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
-      <nav className="mb-4 text-sm text-stone-500">
+      <nav className="mb-4 text-sm text-ink/55">
         <Link href={base || "/"} className="hover:underline">
           Ana sayfa
         </Link>
@@ -46,27 +47,31 @@ export default async function ProductPage({ params }: PageProps<"/[store]/urun/[
         )}
       </nav>
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="aspect-square overflow-hidden rounded-3xl bg-white ring-1 ring-stone-200">
+        <div className={`aspect-square overflow-hidden rounded-[2rem] ${PET_TINT[p.petType].bg}`}>
           {p.imagePath ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={imageUrl(p.imagePath)!} alt={p.name} className="size-full object-contain" />
+            <img src={imageUrl(p.imagePath)!} alt={p.name} className="size-full object-contain mix-blend-multiply" />
           ) : (
-            <span className="grid size-full place-items-center text-stone-200">
-              <PawIcon className="size-32" />
+            <span className={`grid size-full place-items-center ${PET_TINT[p.petType].fg}`}>
+              <span className="grid size-48 place-items-center rounded-full bg-white/60">
+                <PetIcon className="size-28" />
+              </span>
             </span>
           )}
         </div>
         <div>
-          {p.brand && <p className="text-sm font-semibold tracking-wide text-stone-500 uppercase">{p.brand}</p>}
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">{p.name}</h1>
-          {p.petType !== "genel" && <p className="mt-2 inline-block rounded-full bg-stone-100 px-3 py-1 text-xs font-medium">{PET_TYPE_LABELS[p.petType]}</p>}
+          {p.brand && <p className="text-xs font-extrabold tracking-wider text-ink/45 uppercase">{p.brand}</p>}
+          <h1 className="mt-1 text-3xl sm:text-4xl">{p.name}</h1>
+          {p.petType !== "genel" && <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${PET_TINT[p.petType].bg} ${PET_TINT[p.petType].fg}`}>
+              <PetIcon className="size-4" /> {PET_TYPE_LABELS[p.petType]} için
+            </p>}
           <div className="mt-6">
             <VariantSelect productName={p.name} variants={p.variants} canOrder={store.acceptingOrders} />
           </div>
           {p.description && (
-            <div className="mt-8 border-t border-stone-200 pt-6">
+            <div className="mt-8 border-t border-ink/10 pt-6">
               <h2 className="font-semibold">Ürün açıklaması</h2>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-stone-700">{p.description}</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink/75">{p.description}</p>
             </div>
           )}
         </div>

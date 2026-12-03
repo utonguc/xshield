@@ -37,11 +37,11 @@ export default async function MovementsPage({ searchParams }: PageProps<"/panel/
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-1">
-        <Link href="/panel/stok/hareketler" className={`badge px-3 py-1 ${!type ? "bg-ink text-white ring-ink" : "bg-white ring-stone-300"}`}>
+        <Link href="/panel/stok/hareketler" className={`badge px-3 py-1 ${!type ? "bg-ink text-white ring-ink" : "bg-white ring-ink/15"}`}>
           Tümü
         </Link>
         {MOVEMENT_TYPES.map((k) => (
-          <Link key={k} href={`/panel/stok/hareketler?tur=${k}`} className={`badge px-3 py-1 ${type === k ? "bg-ink text-white ring-ink" : "bg-white ring-stone-300"}`}>
+          <Link key={k} href={`/panel/stok/hareketler?tur=${k}`} className={`badge px-3 py-1 ${type === k ? "bg-ink text-white ring-ink" : "bg-white ring-ink/15"}`}>
             {MOVEMENT_LABELS[k]}
           </Link>
         ))}
@@ -61,19 +61,19 @@ export default async function MovementsPage({ searchParams }: PageProps<"/panel/
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={6} className="py-8 text-center text-stone-500">
+                <td colSpan={6} className="py-8 text-center text-ink/55">
                   Hareket yok.
                 </td>
               </tr>
             )}
             {rows.map((m) => (
               <tr key={m.id}>
-                <td className="whitespace-nowrap text-stone-600">{formatDateTime(m.createdAt)}</td>
+                <td className="whitespace-nowrap text-ink/65">{formatDateTime(m.createdAt)}</td>
                 <td>
                   <Link href={`/panel/urunler/${m.productId}`} className="hover:underline">
                     {m.product}
                   </Link>
-                  {m.variant && <span className="text-stone-500"> · {m.variant}</span>}
+                  {m.variant && <span className="text-ink/55"> · {m.variant}</span>}
                 </td>
                 <td className="whitespace-nowrap">
                   {m.orderId ? (
@@ -89,7 +89,7 @@ export default async function MovementsPage({ searchParams }: PageProps<"/panel/
                   {formatQty(m.delta, m.unit)}
                 </td>
                 <td className="hidden text-right tabular-nums sm:table-cell">{formatQty(m.balance)}</td>
-                <td className="hidden text-stone-500 lg:table-cell">{[m.note, m.user].filter(Boolean).join(" · ")}</td>
+                <td className="hidden text-ink/55 lg:table-cell">{[m.note, m.user].filter(Boolean).join(" · ")}</td>
               </tr>
             ))}
           </tbody>

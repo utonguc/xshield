@@ -29,7 +29,7 @@ export default async function ReceivePage({ searchParams }: PageProps<"/panel/st
       : [];
   return (
     <div>
-      <p className="mb-4 text-sm text-stone-600">Tedarikçiden gelen ürünleri okutun, miktarı girin. Son kullanma tarihi girerseniz SKT uyarısı alırsınız.</p>
+      <p className="mb-4 text-sm text-ink/65">Tedarikçiden gelen ürünleri okutun, miktarı girin. Son kullanma tarihi girerseniz SKT uyarısı alırsınız.</p>
       <ReceiveForm
         preset={preset.map((p) => ({ ...p, price: Number(p.price), costPrice: p.costPrice == null ? null : Number(p.costPrice), stockQty: Number(p.stockQty) }))}
       />

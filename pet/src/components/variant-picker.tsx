@@ -100,16 +100,16 @@ export function VariantPicker({
       </div>
       {msg && <p className="mt-1 text-sm text-amber-800">{msg}</p>}
       {open && hits.length > 0 && (
-        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-auto rounded-xl bg-white shadow-xl ring-1 ring-stone-200">
+        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-80 overflow-auto rounded-xl bg-white shadow-xl ring-1 ring-ink/10">
           {hits.map((h) => (
             <li key={h.id}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm hover:bg-brand-50">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">
                     {h.productName}
-                    {h.variantName && <span className="text-stone-500"> · {h.variantName}</span>}
+                    {h.variantName && <span className="text-ink/55"> · {h.variantName}</span>}
                   </span>
-                  <span className="block text-xs text-stone-500">
+                  <span className="block text-xs text-ink/55">
                     {[h.brand, h.barcode].filter(Boolean).join(" · ")} · Stok: {formatQty(h.stockQty, h.unit)}
                   </span>
                 </span>
@@ -120,7 +120,7 @@ export function VariantPicker({
         </ul>
       )}
       {open && q.trim().length >= 2 && hits.length === 0 && (
-        <p className="absolute inset-x-0 top-full z-20 mt-1 rounded-xl bg-white px-4 py-3 text-sm text-stone-500 shadow-xl ring-1 ring-stone-200">Sonuç yok.</p>
+        <p className="absolute inset-x-0 top-full z-20 mt-1 rounded-xl bg-white px-4 py-3 text-sm text-ink/55 shadow-xl ring-1 ring-ink/10">Sonuç yok.</p>
       )}
       {scan && (
         <BarcodeScanner

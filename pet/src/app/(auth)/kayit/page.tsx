@@ -11,9 +11,9 @@ export default async function RegisterPage() {
   return (
     <div className="card p-6 sm:p-8">
       <h1 className="text-xl font-bold">Petshopunuzu internete taşıyın</h1>
-      <p className="mt-1 text-sm text-stone-600">Birkaç dakikada mağazanız açılır, ürünlerinizi hemen eklemeye başlarsınız.</p>
+      <p className="mt-1 text-sm text-ink/65">Birkaç dakikada mağazanız açılır, ürünlerinizi hemen eklemeye başlarsınız.</p>
       <RegisterForm host={host} />
-      <p className="mt-6 text-center text-sm text-stone-600">
+      <p className="mt-6 text-center text-sm text-ink/65">
         Zaten hesabınız var mı?{" "}
         <Link href="/giris" className="font-semibold text-brand-700 hover:underline">
           Giriş yapın

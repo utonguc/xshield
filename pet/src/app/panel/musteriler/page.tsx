@@ -61,10 +61,10 @@ export default async function CustomersPage({ searchParams }: PageProps<"/panel/
                       {displayPhone(c.phone)}
                     </a>
                   </td>
-                  <td className="hidden max-w-xs truncate text-stone-600 md:table-cell">{[c.zone, c.address].filter(Boolean).join(" · ") || "—"}</td>
+                  <td className="hidden max-w-xs truncate text-ink/65 md:table-cell">{[c.zone, c.address].filter(Boolean).join(" · ") || "—"}</td>
                   <td className="text-right tabular-nums">{c.orderCount}</td>
                   <td className="text-right tabular-nums">{formatTL(c.totalSpent)}</td>
-                  <td className="hidden text-stone-600 sm:table-cell">{c.lastOrderAt ? formatDate(c.lastOrderAt) : "—"}</td>
+                  <td className="hidden text-ink/65 sm:table-cell">{c.lastOrderAt ? formatDate(c.lastOrderAt) : "—"}</td>
                 </tr>
               ))}
             </tbody>

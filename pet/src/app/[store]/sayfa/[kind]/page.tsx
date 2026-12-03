@@ -24,8 +24,8 @@ export default async function LegalPage({ params }: PageProps<"/[store]/sayfa/[k
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-bold tracking-tight">{LEGAL_LABELS[page.kind]}</h1>
-      <p className="mt-1 text-xs text-stone-500">Son güncelleme: {formatDate(page.updatedAt)}</p>
-      <div className="mt-6 rounded-2xl bg-white p-6 text-sm leading-relaxed whitespace-pre-line text-stone-800 ring-1 ring-stone-200">{page.body}</div>
+      <p className="mt-1 text-xs text-ink/55">Son güncelleme: {formatDate(page.updatedAt)}</p>
+      <div className="mt-6 rounded-2xl bg-white p-6 text-sm leading-relaxed whitespace-pre-line text-ink/85 ring-1 ring-ink/10">{page.body}</div>
     </main>
   );
 }

@@ -41,24 +41,24 @@ export default async function OrderTrackingPage({ params }: PageProps<"/[store]/
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">
       <AutoRefresh seconds={live ? 30 : 0} />
-      <div className="rounded-3xl bg-white p-6 text-center ring-1 ring-stone-200 sm:p-8">
+      <div className="rounded-3xl bg-white p-6 text-center ring-1 ring-ink/10 sm:p-8">
         <p className="text-4xl" aria-hidden>
           {cancelled ? "😿" : o.status === "delivered" ? "🎉" : "🐾"}
         </p>
         <h1 className="mt-3 text-2xl font-bold tracking-tight">
           {cancelled ? "Siparişiniz iptal edildi" : o.status === "new" ? "Siparişiniz alındı!" : ORDER_STATUS_LABELS[o.status]}
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-ink/65">
           Sipariş no <span className="font-mono font-semibold">#{o.number}</span> · {formatDateTime(o.createdAt)}
         </p>
-        <p className="mt-1 text-xs text-stone-500">Bu sayfanın bağlantısını saklayarak siparişinizi takip edebilirsiniz.</p>
+        <p className="mt-1 text-xs text-ink/55">Bu sayfanın bağlantısını saklayarak siparişinizi takip edebilirsiniz.</p>
 
         {!cancelled && (
           <ol className="mt-8 grid grid-cols-4 gap-1 text-xs">
             {steps.map((s, i) => (
               <li key={s} className="flex flex-col items-center gap-2">
-                <span className={`h-1.5 w-full rounded-full ${i <= current ? "bg-brand-500" : "bg-stone-200"}`} />
-                <span className={i <= current ? "font-semibold text-ink" : "text-stone-400"}>{stepLabels[s]}</span>
+                <span className={`h-1.5 w-full rounded-full ${i <= current ? "bg-brand-500" : "bg-ink/10"}`} />
+                <span className={i <= current ? "font-semibold text-ink" : "text-ink/40"}>{stepLabels[s]}</span>
               </li>
             ))}
           </ol>
@@ -76,23 +76,23 @@ export default async function OrderTrackingPage({ params }: PageProps<"/[store]/
         </section>
       )}
 
-      <section className="mt-6 rounded-2xl bg-white ring-1 ring-stone-200">
-        <ul className="divide-y divide-stone-100 text-sm">
+      <section className="mt-6 rounded-2xl bg-white ring-1 ring-ink/10">
+        <ul className="divide-y divide-ink/5 text-sm">
           {items.map((i) => (
             <li key={i.id} className="flex justify-between gap-3 px-5 py-3">
               <span>
                 {i.productName}
-                {i.variantName && <span className="text-stone-500"> · {i.variantName}</span>}
-                <span className="text-stone-500"> × {formatQty(i.qty, i.unit === "kg" ? "kg" : null)}</span>
+                {i.variantName && <span className="text-ink/55"> · {i.variantName}</span>}
+                <span className="text-ink/55"> × {formatQty(i.qty, i.unit === "kg" ? "kg" : null)}</span>
               </span>
               <span className="tabular-nums">{formatTL(i.lineTotal)}</span>
             </li>
           ))}
         </ul>
-        <dl className="space-y-1 border-t border-stone-200 px-5 py-3 text-sm">
+        <dl className="space-y-1 border-t border-ink/10 px-5 py-3 text-sm">
           {Number(o.deliveryFee) > 0 && (
             <div className="flex justify-between">
-              <dt className="text-stone-600">Teslimat</dt>
+              <dt className="text-ink/65">Teslimat</dt>
               <dd className="tabular-nums">{formatTL(o.deliveryFee)}</dd>
             </div>
           )}
@@ -100,7 +100,7 @@ export default async function OrderTrackingPage({ params }: PageProps<"/[store]/
             <dt>Toplam</dt>
             <dd className="tabular-nums">{formatTL(o.total)}</dd>
           </div>
-          <div className="flex justify-between text-stone-600">
+          <div className="flex justify-between text-ink/65">
             <dt>Ödeme</dt>
             <dd>
               {PAYMENT_LABELS[o.paymentMethod]}
@@ -108,7 +108,7 @@ export default async function OrderTrackingPage({ params }: PageProps<"/[store]/
             </dd>
           </div>
         </dl>
-        <div className="border-t border-stone-200 px-5 py-3 text-sm text-stone-600">
+        <div className="border-t border-ink/10 px-5 py-3 text-sm text-ink/65">
           {o.fulfillment === "delivery" ? (
             <p>
               <span className="font-medium text-ink">Teslimat adresi{row.zone && ` (${row.zone})`}:</span> {o.address}

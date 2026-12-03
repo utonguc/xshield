@@ -75,7 +75,7 @@ export function StoreSettingsForm({ s }: { s: StoreSettings }) {
       <section className="card space-y-4 p-5">
         <div>
           <h2 className="font-semibold">Ödeme yöntemleri</h2>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-ink/65">
             Online kart ödemesi için sanal POS entegrasyonunuzu kendiniz yapacağınız için, şimdilik kapıda ve havale ile ödeme alınır.
           </p>
         </div>
@@ -103,7 +103,7 @@ export function StoreSettingsForm({ s }: { s: StoreSettings }) {
       <section className="card grid gap-4 p-5 sm:grid-cols-3">
         <div className="sm:col-span-3">
           <h2 className="font-semibold">Satıcı bilgileri</h2>
-          <p className="text-sm text-stone-600">Mesafeli satış sözleşmesi ve vitrin altbilgisinde gösterilir. Faturalarınızı kendi e-fatura sisteminizden kesersiniz.</p>
+          <p className="text-sm text-ink/65">Mesafeli satış sözleşmesi ve vitrin altbilgisinde gösterilir. Faturalarınızı kendi e-fatura sisteminizden kesersiniz.</p>
         </div>
         <Field label="Ünvan" name="companyTitle" def={s.companyTitle} />
         <Field label="Vergi dairesi" name="taxOffice" def={s.taxOffice} />

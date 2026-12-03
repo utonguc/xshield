@@ -134,7 +134,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
       <section className="card overflow-x-auto">
         <h2 className="px-5 pt-4 pb-3 font-semibold">Stok hareketleri</h2>
         {moves.length === 0 ? (
-          <p className="px-5 pb-5 text-sm text-stone-500">Henüz hareket yok.</p>
+          <p className="px-5 pb-5 text-sm text-ink/55">Henüz hareket yok.</p>
         ) : (
           <table className="table-base">
             <thead>
@@ -150,7 +150,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
             <tbody>
               {moves.map((m) => (
                 <tr key={m.id}>
-                  <td className="whitespace-nowrap text-stone-600">{formatDateTime(m.createdAt)}</td>
+                  <td className="whitespace-nowrap text-ink/65">{formatDateTime(m.createdAt)}</td>
                   <td>
                     {m.orderId ? (
                       <Link className="text-brand-700 hover:underline" href={`/panel/siparisler/${m.orderId}`}>
@@ -166,7 +166,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
                     {formatQty(m.delta)}
                   </td>
                   <td className="text-right tabular-nums">{formatQty(m.balance)}</td>
-                  <td className="hidden text-stone-500 md:table-cell">{[m.note, m.user].filter(Boolean).join(" · ")}</td>
+                  <td className="hidden text-ink/55 md:table-cell">{[m.note, m.user].filter(Boolean).join(" · ")}</td>
                 </tr>
               ))}
             </tbody>
@@ -174,7 +174,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
         )}
       </section>
 
-      <form action={deleteProductAction.bind(null, p.id)} className="border-t border-stone-200 pt-6">
+      <form action={deleteProductAction.bind(null, p.id)} className="border-t border-ink/10 pt-6">
         <button className="btn-danger">Ürünü sil</button>
         <p className="hint">Daha önce satılmış ürünler silinmez, raporlar bozulmasın diye arşivlenir (satıştan kalkar).</p>
       </form>

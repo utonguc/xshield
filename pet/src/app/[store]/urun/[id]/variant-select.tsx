@@ -18,9 +18,9 @@ export function VariantSelect({ productName, variants, canOrder }: { productName
   return (
     <div className="space-y-5">
       <div className="flex items-baseline gap-3">
-        <span className="text-3xl font-bold tracking-tight">{formatTL(v.price)}</span>
-        {v.unit === "kg" && <span className="text-stone-500">/ kg</span>}
-        {v.compareAtPrice && v.compareAtPrice > v.price && <span className="text-lg text-stone-400 line-through">{formatTL(v.compareAtPrice)}</span>}
+        <span className="font-display text-4xl font-semibold">{formatTL(v.price)}</span>
+        {v.unit === "kg" && <span className="text-ink/55">/ kg</span>}
+        {v.compareAtPrice && v.compareAtPrice > v.price && <span className="text-lg text-ink/40 line-through">{formatTL(v.compareAtPrice)}</span>}
       </div>
 
       {variants.length > 1 && (
@@ -35,8 +35,8 @@ export function VariantSelect({ productName, variants, canOrder }: { productName
                   setId(x.id);
                   setQty(1);
                 }}
-                className={`rounded-xl px-4 py-2 text-sm font-medium ring-1 transition ${
-                  x.id === v.id ? "bg-ink text-white ring-ink" : "bg-white ring-stone-300 hover:ring-stone-500"
+                className={`rounded-full px-5 py-2 text-sm font-bold ring-2 transition ${
+                  x.id === v.id ? "bg-ink text-white ring-ink" : "bg-white ring-ink/10 hover:ring-ink/30"
                 } ${x.stockQty <= 0 ? "opacity-50" : ""}`}
               >
                 {x.name || "Standart"}
@@ -53,7 +53,7 @@ export function VariantSelect({ productName, variants, canOrder }: { productName
 
       {!out && canOrder && (
         <div className="flex items-center gap-3">
-          <div className="flex items-center rounded-xl bg-white ring-1 ring-stone-300">
+          <div className="flex items-center rounded-full bg-white ring-2 ring-ink/10">
             <button type="button" className="px-4 py-2.5 text-lg" onClick={() => setQty((q) => Math.max(step, Math.round((q - step) * 10) / 10))} aria-label="Azalt">
               −
             </button>

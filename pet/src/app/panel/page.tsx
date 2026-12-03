@@ -93,7 +93,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/panel"
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">{welcome ? `Hoş geldiniz, ${me.user.name.split(" ")[0]}!` : "Özet"}</h1>
-        <p className="mt-1 text-sm text-stone-600">{me.tenant.name} mağazanızda bugün neler oluyor?</p>
+        <p className="mt-1 text-sm text-ink/65">{me.tenant.name} mağazanızda bugün neler oluyor?</p>
       </div>
 
       {showSetup && me.role === "owner" && (
@@ -107,18 +107,18 @@ export default async function DashboardPage({ searchParams }: PageProps<"/panel"
               </Link>
             </p>
           </div>
-          <ol className="divide-y divide-stone-100">
+          <ol className="divide-y divide-ink/5">
             {steps.map((s, i) => (
               <li key={s.href}>
-                <Link href={s.href} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-stone-50">
+                <Link href={s.href} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-cream/50">
                   <span
                     className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                      s.done ? "bg-emerald-500 text-white" : "bg-stone-200 text-stone-600"
+                      s.done ? "bg-emerald-500 text-white" : "bg-ink/10 text-ink/65"
                     }`}
                   >
                     {s.done ? "✓" : i + 1}
                   </span>
-                  <span className={s.done ? "text-stone-400 line-through" : "font-medium"}>{s.label}</span>
+                  <span className={s.done ? "text-ink/40 line-through" : "font-medium"}>{s.label}</span>
                   {!s.done && <span className="ml-auto text-brand-700">→</span>}
                 </Link>
               </li>
@@ -143,18 +143,18 @@ export default async function DashboardPage({ searchParams }: PageProps<"/panel"
             </Link>
           </header>
           {active.length === 0 ? (
-            <p className="px-5 pb-5 text-sm text-stone-500">Bekleyen online sipariş yok.</p>
+            <p className="px-5 pb-5 text-sm text-ink/55">Bekleyen online sipariş yok.</p>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-ink/5">
               {active.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/panel/siparisler/${o.id}`} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-stone-50">
-                    <span className="font-mono text-xs text-stone-500">#{o.number}</span>
+                  <Link href={`/panel/siparisler/${o.id}`} className="flex items-center gap-3 px-5 py-3 text-sm hover:bg-cream/50">
+                    <span className="font-mono text-xs text-ink/55">#{o.number}</span>
                     <span className="min-w-0 flex-1 truncate font-medium">{o.customerName}</span>
                     <span className={`badge ${ORDER_STATUS_TONE[o.status]}`}>{ORDER_STATUS_LABELS[o.status]}</span>
                     <span className="w-20 text-right tabular-nums">{formatTL(o.total)}</span>
                   </Link>
-                  <p className="-mt-2 px-5 pb-2 pl-14 text-xs text-stone-500">
+                  <p className="-mt-2 px-5 pb-2 pl-14 text-xs text-ink/55">
                     {o.fulfillment === "pickup" ? "Gel-al" : "Adrese teslim"} · {formatDateTime(o.createdAt)}
                   </p>
                 </li>
@@ -171,15 +171,15 @@ export default async function DashboardPage({ searchParams }: PageProps<"/panel"
             </Link>
           </header>
           {lowStock.length === 0 ? (
-            <p className="px-5 pb-5 text-sm text-stone-500">Kritik seviyede ürün yok.</p>
+            <p className="px-5 pb-5 text-sm text-ink/55">Kritik seviyede ürün yok.</p>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-ink/5">
               {lowStock.map((v) => (
                 <li key={v.id}>
-                  <Link href={`/panel/urunler/${v.productId}`} className="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-stone-50">
+                  <Link href={`/panel/urunler/${v.productId}`} className="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-cream/50">
                     <span className="min-w-0 flex-1 truncate">
                       {v.name}
-                      {v.variant && <span className="text-stone-500"> · {v.variant}</span>}
+                      {v.variant && <span className="text-ink/55"> · {v.variant}</span>}
                     </span>
                     <span className={`font-semibold tabular-nums ${Number(v.qty) <= 0 ? "text-red-700" : "text-amber-700"}`}>
                       {formatQty(v.qty, v.unit)}
@@ -194,22 +194,22 @@ export default async function DashboardPage({ searchParams }: PageProps<"/panel"
         <section className="card lg:col-span-2">
           <header className="px-5 py-4">
             <h2 className="font-semibold">Son kullanma tarihi yaklaşanlar (30 gün)</h2>
-            <p className="text-xs text-stone-500">Mal kabulde SKT girdiğiniz partiler. İndirime alıp öne çıkarmayı düşünebilirsiniz.</p>
+            <p className="text-xs text-ink/55">Mal kabulde SKT girdiğiniz partiler. İndirime alıp öne çıkarmayı düşünebilirsiniz.</p>
           </header>
           {expiring.length === 0 ? (
-            <p className="px-5 pb-5 text-sm text-stone-500">Yakın zamanda SKT’si dolacak parti yok.</p>
+            <p className="px-5 pb-5 text-sm text-ink/55">Yakın zamanda SKT’si dolacak parti yok.</p>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-ink/5">
               {expiring.map((b) => {
                 const expired = b.expiry! < today_;
                 return (
                   <li key={b.id}>
-                    <Link href={`/panel/urunler/${b.productId}`} className="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-stone-50">
+                    <Link href={`/panel/urunler/${b.productId}`} className="flex items-center gap-3 px-5 py-2.5 text-sm hover:bg-cream/50">
                       <span className="min-w-0 flex-1 truncate">
                         {b.name}
-                        {b.variant && <span className="text-stone-500"> · {b.variant}</span>}
+                        {b.variant && <span className="text-ink/55"> · {b.variant}</span>}
                       </span>
-                      <span className="text-stone-500 tabular-nums">{formatQty(b.qty, b.unit)}</span>
+                      <span className="text-ink/55 tabular-nums">{formatQty(b.qty, b.unit)}</span>
                       <span className={`badge ${expired ? "bg-red-100 text-red-800 ring-red-200" : "bg-amber-100 text-amber-900 ring-amber-200"}`}>
                         {expired ? "SKT geçti" : "SKT"} {formatDate(b.expiry!)}
                       </span>

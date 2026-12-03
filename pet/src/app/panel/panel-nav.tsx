@@ -28,7 +28,7 @@ export function PanelNav({ role, newOrders }: { role: Role; newOrders: number })
             key={i.href}
             href={i.href}
             className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition ${
-              active ? "bg-brand-50 text-brand-800" : "text-stone-600 hover:bg-stone-100 hover:text-ink"
+              active ? "bg-brand-50 text-brand-800" : "text-ink/65 hover:bg-cream hover:text-ink"
             }`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0" aria-hidden>

@@ -1,4 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/nunito/wght.css";
+import "@fontsource/fredoka/latin-500.css";
+import "@fontsource/fredoka/latin-ext-500.css";
+import "@fontsource/fredoka/latin-600.css";
+import "@fontsource/fredoka/latin-ext-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
 };
 
-export const viewport: Viewport = { themeColor: "#ea580c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f05a30", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

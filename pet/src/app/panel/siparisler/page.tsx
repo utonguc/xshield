@@ -64,9 +64,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/panel/sip
       <PageHeader title="Siparişler" description="Online siparişler ve mağaza satışları tek listede." />
       <AutoRefresh seconds={tab === "aktif" ? 30 : 0} />
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="flex gap-1 overflow-x-auto rounded-xl bg-stone-100 p-1">
+        <div className="flex gap-1 overflow-x-auto rounded-xl bg-cream p-1">
           {Object.entries(TABS).map(([k, v]) => (
-            <Link key={k} href={`/panel/siparisler?durum=${k}`} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium ${tab === k ? "bg-white shadow-sm" : "text-stone-600"}`}>
+            <Link key={k} href={`/panel/siparisler?durum=${k}`} className={`shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium ${tab === k ? "bg-white shadow-sm" : "text-ink/65"}`}>
               {v}
             </Link>
           ))}
@@ -104,26 +104,26 @@ export default async function OrdersPage({ searchParams }: PageProps<"/panel/sip
             </thead>
             <tbody>
               {rows.map((o) => (
-                <tr key={o.id} className={`hover:bg-stone-50 ${o.status === "new" ? "bg-amber-50/60" : ""}`}>
+                <tr key={o.id} className={`hover:bg-cream/50 ${o.status === "new" ? "bg-amber-50/60" : ""}`}>
                   <td>
                     <Link href={`/panel/siparisler/${o.id}`} className="font-mono font-semibold text-brand-700 hover:underline">
                       #{o.number}
                     </Link>
-                    <span className="block text-xs whitespace-nowrap text-stone-500">{formatDateTime(o.createdAt)}</span>
+                    <span className="block text-xs whitespace-nowrap text-ink/55">{formatDateTime(o.createdAt)}</span>
                   </td>
                   <td>
                     <Link href={`/panel/siparisler/${o.id}`} className="font-medium">
                       {o.customerName ?? (o.channel === "pos" ? "Mağaza satışı" : "—")}
                     </Link>
                   </td>
-                  <td className="hidden text-stone-600 md:table-cell">
+                  <td className="hidden text-ink/65 md:table-cell">
                     {o.fulfillment === "delivery" ? `Adrese teslim${o.zone ? ` · ${o.zone}` : ""}` : o.fulfillment === "pickup" ? "Gel-al" : "Mağazada"}
                     {o.courier && <span className="block text-xs">Kurye: {o.courier}</span>}
                   </td>
                   <td>
                     <span className={`badge ${ORDER_STATUS_TONE[o.status]}`}>{ORDER_STATUS_LABELS[o.status]}</span>
                   </td>
-                  <td className="hidden text-stone-600 sm:table-cell">
+                  <td className="hidden text-ink/65 sm:table-cell">
                     {PAYMENT_LABELS[o.paymentMethod]}
                     {o.paymentStatus === "pending" && o.status !== "cancelled" && <span className="block text-xs text-amber-700">Ödeme bekleniyor</span>}
                   </td>

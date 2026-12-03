@@ -54,14 +54,14 @@ export default async function CourierPage() {
       <header className="mb-4 flex items-center justify-between">
         <Logo href="/kurye" />
         <form action={logoutAction}>
-          <button className="text-sm font-medium text-stone-600">Çıkış</button>
+          <button className="text-sm font-medium text-ink/65">Çıkış</button>
         </form>
       </header>
       <h1 className="text-xl font-bold">Merhaba {me.user.name.split(" ")[0]} 👋</h1>
-      <p className="text-sm text-stone-600">{me.tenant.name} · Size atanan teslimatlar</p>
+      <p className="text-sm text-ink/65">{me.tenant.name} · Size atanan teslimatlar</p>
 
       <div className="mt-4 space-y-4">
-        {active.length === 0 && <p className="card px-5 py-10 text-center text-sm text-stone-500">Şu an size atanmış teslimat yok.</p>}
+        {active.length === 0 && <p className="card px-5 py-10 text-center text-sm text-ink/55">Şu an size atanmış teslimat yok.</p>}
         {active.map(({ o, zone }) => {
           const collect = o.paymentStatus === "pending" && o.paymentMethod !== "bank_transfer" ? `${formatTL(o.total)} (${PAYMENT_LABELS[o.paymentMethod]})` : null;
           return (
@@ -72,7 +72,7 @@ export default async function CourierPage() {
               </div>
               <div>
                 <p className="font-semibold">{o.customerName}</p>
-                <p className="text-sm whitespace-pre-line text-stone-700">
+                <p className="text-sm whitespace-pre-line text-ink/75">
                   {zone && <span className="font-medium">{zone} · </span>}
                   {o.address}
                 </p>
@@ -92,7 +92,7 @@ export default async function CourierPage() {
                   </>
                 )}
               </div>
-              <ul className="rounded-xl bg-stone-50 px-3 py-2 text-sm">
+              <ul className="rounded-xl bg-cream/50 px-3 py-2 text-sm">
                 {items
                   .filter((i) => i.orderId === o.id)
                   .map((i) => (
@@ -105,11 +105,11 @@ export default async function CourierPage() {
                     </li>
                   ))}
               </ul>
-              {o.note && <p className="text-sm text-stone-600">Not: {o.note}</p>}
+              {o.note && <p className="text-sm text-ink/65">Not: {o.note}</p>}
               <p className={`rounded-xl px-3 py-2 text-sm font-semibold ${collect ? "bg-amber-50 text-amber-900" : "bg-emerald-50 text-emerald-800"}`}>
                 {collect ? `Tahsil edilecek: ${collect}` : "Ödeme alınmış — tahsilat yok"}
               </p>
-              <p className="text-xs text-stone-500">Sipariş zamanı: {formatDateTime(o.createdAt)}</p>
+              <p className="text-xs text-ink/55">Sipariş zamanı: {formatDateTime(o.createdAt)}</p>
               <CourierButtons orderId={o.id} status={o.status} collect={collect} />
             </article>
           );
@@ -118,8 +118,8 @@ export default async function CourierPage() {
 
       {doneToday.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-2 text-sm font-semibold text-stone-600">Bugün teslim ettikleriniz ({doneToday.length})</h2>
-          <ul className="card divide-y divide-stone-100 text-sm">
+          <h2 className="mb-2 text-sm font-semibold text-ink/65">Bugün teslim ettikleriniz ({doneToday.length})</h2>
+          <ul className="card divide-y divide-ink/5 text-sm">
             {doneToday.map((d) => (
               <li key={d.id} className="flex justify-between px-4 py-2">
                 <span>

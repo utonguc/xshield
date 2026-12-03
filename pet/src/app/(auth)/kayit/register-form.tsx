@@ -21,7 +21,7 @@ export function RegisterForm({ host }: { host: string }) {
   return (
     <form action={action} className="mt-6 space-y-4">
       <fieldset className="space-y-4">
-        <legend className="text-xs font-semibold tracking-wide text-stone-500 uppercase">Mağaza</legend>
+        <legend className="text-xs font-semibold tracking-wide text-ink/55 uppercase">Mağaza</legend>
         <div>
           <label className="label" htmlFor="storeName">
             Mağaza adı
@@ -40,8 +40,8 @@ export function RegisterForm({ host }: { host: string }) {
           <label className="label" htmlFor="slug">
             Mağaza adresi
           </label>
-          <div className="flex items-center overflow-hidden rounded-xl bg-white ring-1 ring-stone-300 focus-within:ring-2 focus-within:ring-brand-500">
-            <span className="shrink-0 pl-3.5 text-sm text-stone-500">{host}/</span>
+          <div className="flex items-center overflow-hidden rounded-xl bg-white ring-1 ring-ink/15 focus-within:ring-2 focus-within:ring-brand-500">
+            <span className="shrink-0 pl-3.5 text-sm text-ink/55">{host}/</span>
             <input
               id="slug"
               name="slug"
@@ -73,8 +73,8 @@ export function RegisterForm({ host }: { host: string }) {
         </div>
       </fieldset>
 
-      <fieldset className="space-y-4 border-t border-stone-200 pt-4">
-        <legend className="text-xs font-semibold tracking-wide text-stone-500 uppercase">Hesap</legend>
+      <fieldset className="space-y-4 border-t border-ink/10 pt-4">
+        <legend className="text-xs font-semibold tracking-wide text-ink/55 uppercase">Hesap</legend>
         <div>
           <label className="label" htmlFor="name">
             Adınız soyadınız

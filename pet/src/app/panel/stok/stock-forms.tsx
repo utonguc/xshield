@@ -86,12 +86,12 @@ export function ReceiveForm({ preset }: { preset: VariantHit[] }) {
       </div>
       <Result r={result} />
       {lines.length > 0 && (
-        <div className="card divide-y divide-stone-100">
+        <div className="card divide-y divide-ink/5">
           {lines.map((l) => (
             <div key={l.v.id} className="grid gap-3 p-4 sm:grid-cols-12 sm:items-end">
               <div className="sm:col-span-4">
                 <p className="font-medium">{label(l.v)}</p>
-                <p className="text-xs text-stone-500">Mevcut: {formatQty(l.v.stockQty, l.v.unit)}</p>
+                <p className="text-xs text-ink/55">Mevcut: {formatQty(l.v.stockQty, l.v.unit)}</p>
               </div>
               <div className="sm:col-span-2">
                 <label className="label text-xs" htmlFor={`${l.v.id}-f1`}>Gelen miktar ({l.v.unit})</label>
@@ -180,7 +180,7 @@ export function AdjustForm({ mode }: { mode: "count" | "waste" }) {
       </div>
       <Result r={result} />
       {lines.length > 0 && (
-        <div className="card divide-y divide-stone-100">
+        <div className="card divide-y divide-ink/5">
           {lines.map((l) => {
             const val = num(l.value);
             const diff = mode === "count" && Number.isFinite(val) ? val - l.v.stockQty : null;
@@ -188,14 +188,14 @@ export function AdjustForm({ mode }: { mode: "count" | "waste" }) {
               <div key={l.v.id} className="flex flex-wrap items-end gap-3 p-4">
                 <div className="min-w-48 flex-1">
                   <p className="font-medium">{label(l.v)}</p>
-                  <p className="text-xs text-stone-500">Sistemdeki stok: {formatQty(l.v.stockQty, l.v.unit)}</p>
+                  <p className="text-xs text-ink/55">Sistemdeki stok: {formatQty(l.v.stockQty, l.v.unit)}</p>
                 </div>
                 <div className="w-32">
                   <label className="label text-xs" htmlFor={`${l.v.id}-f6`}>{mode === "count" ? "Sayılan" : "Fire miktarı"}</label>
                   <input id={`${l.v.id}-f6`} className="input" inputMode="decimal" value={l.value} onChange={(e) => setLines((ls) => ls.map((x) => (x.v.id === l.v.id ? { ...x, value: e.target.value } : x)))} />
                 </div>
                 {diff !== null && (
-                  <p className={`w-24 pb-2.5 text-sm font-semibold tabular-nums ${diff < 0 ? "text-red-700" : diff > 0 ? "text-emerald-700" : "text-stone-500"}`}>
+                  <p className={`w-24 pb-2.5 text-sm font-semibold tabular-nums ${diff < 0 ? "text-red-700" : diff > 0 ? "text-emerald-700" : "text-ink/55"}`}>
                     {diff === 0 ? "Fark yok" : `${diff > 0 ? "+" : ""}${formatQty(Math.round(diff * 1000) / 1000)}`}
                   </p>
                 )}

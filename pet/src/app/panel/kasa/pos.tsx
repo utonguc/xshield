@@ -88,9 +88,9 @@ export function Pos() {
 
         <div className="card">
           {lines.length === 0 ? (
-            <p className="px-5 py-12 text-center text-sm text-stone-500">Sepet boş. Ürün okutarak başlayın.</p>
+            <p className="px-5 py-12 text-center text-sm text-ink/55">Sepet boş. Ürün okutarak başlayın.</p>
           ) : (
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-ink/5">
               {lines.map((l) => {
                 const lineTotal = r2((num(l.qty) || 0) * (num(l.price) || 0));
                 const over = num(l.qty) > l.v.stockQty;
@@ -99,9 +99,9 @@ export function Pos() {
                     <div className="min-w-40 flex-1">
                       <p className="font-medium">
                         {l.v.productName}
-                        {l.v.variantName && <span className="text-stone-500"> · {l.v.variantName}</span>}
+                        {l.v.variantName && <span className="text-ink/55"> · {l.v.variantName}</span>}
                       </p>
-                      <p className={`text-xs ${over ? "text-amber-700" : "text-stone-500"}`}>
+                      <p className={`text-xs ${over ? "text-amber-700" : "text-ink/55"}`}>
                         Stok: {formatQty(l.v.stockQty, l.v.unit)}
                         {over && " — sistemde yetersiz, yine de satılabilir"}
                       </p>
@@ -129,7 +129,7 @@ export function Pos() {
                     </div>
                     <input className="input w-24 text-right" inputMode="decimal" value={l.price} onChange={(e) => set(l.v.id, { price: e.target.value })} aria-label="Birim fiyat" title="Birim fiyat" />
                     <span className="w-24 text-right font-semibold tabular-nums">{formatTL(lineTotal)}</span>
-                    <button type="button" onClick={() => setLines((ls) => ls.filter((x) => x.v.id !== l.v.id))} className="text-stone-400 hover:text-red-700" aria-label="Kaldır">
+                    <button type="button" onClick={() => setLines((ls) => ls.filter((x) => x.v.id !== l.v.id))} className="text-ink/40 hover:text-red-700" aria-label="Kaldır">
                       ✕
                     </button>
                   </li>
@@ -143,16 +143,16 @@ export function Pos() {
       <aside className="card h-fit space-y-4 p-5 lg:sticky lg:top-6">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-stone-600">Ara toplam</dt>
+            <dt className="text-ink/65">Ara toplam</dt>
             <dd className="tabular-nums">{formatTL(subtotal)}</dd>
           </div>
           <div className="flex items-center justify-between gap-3">
-            <dt className="text-stone-600">İndirim</dt>
+            <dt className="text-ink/65">İndirim</dt>
             <dd>
               <input className="input w-28 py-1.5 text-right" inputMode="decimal" value={discount} onChange={(e) => setDiscount(e.target.value)} placeholder="0,00" />
             </dd>
           </div>
-          <div className="flex justify-between border-t border-stone-200 pt-3 text-xl font-bold">
+          <div className="flex justify-between border-t border-ink/10 pt-3 text-xl font-bold">
             <dt>Toplam</dt>
             <dd className="tabular-nums">{formatTL(total)}</dd>
           </div>
@@ -165,7 +165,7 @@ export function Pos() {
         </div>
 
         {showCustomer ? (
-          <div className="space-y-2 rounded-xl bg-stone-50 p-3">
+          <div className="space-y-2 rounded-xl bg-cream/50 p-3">
             <input className="input" placeholder="Müşteri adı" value={customer.name} onChange={(e) => setCustomer({ ...customer, name: e.target.value })} />
             <input className="input" placeholder="Cep telefonu" inputMode="tel" value={customer.phone} onChange={(e) => setCustomer({ ...customer, phone: e.target.value })} />
           </div>
@@ -189,7 +189,7 @@ export function Pos() {
             onClick={() => {
               if (confirm("Sepet temizlensin mi?")) setLines([]);
             }}
-            className="w-full text-center text-xs text-stone-500 hover:text-red-700"
+            className="w-full text-center text-xs text-ink/55 hover:text-red-700"
           >
             Sepeti temizle
           </button>

@@ -96,10 +96,10 @@ export default async function ProductsPage({ searchParams }: PageProps<"/panel/u
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="hover:bg-stone-50">
+                <tr key={r.id} className="hover:bg-cream/50">
                   <td>
                     <Link href={`/panel/urunler/${r.id}`} className="flex items-center gap-3">
-                      <span className="size-11 shrink-0 overflow-hidden rounded-lg bg-stone-100">
+                      <span className="size-11 shrink-0 overflow-hidden rounded-lg bg-cream">
                         {r.imagePath && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={imageUrl(r.imagePath)!} alt="" className="size-full object-cover" loading="lazy" />
@@ -107,13 +107,13 @@ export default async function ProductsPage({ searchParams }: PageProps<"/panel/u
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{r.name}</span>
-                        <span className="block text-xs text-stone-500">
+                        <span className="block text-xs text-ink/55">
                           {[r.brand, r.variantCount > 1 ? `${r.variantCount} seçenek` : null].filter(Boolean).join(" · ")}
                         </span>
                       </span>
                     </Link>
                   </td>
-                  <td className="hidden text-stone-600 md:table-cell">{r.category ?? "—"}</td>
+                  <td className="hidden text-ink/65 md:table-cell">{r.category ?? "—"}</td>
                   <td className="text-right whitespace-nowrap tabular-nums">
                     {r.minPrice == null ? "—" : r.minPrice === r.maxPrice ? formatTL(r.minPrice) : `${formatTL(r.minPrice)} – ${formatTL(r.maxPrice)}`}
                   </td>
@@ -124,7 +124,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/panel/u
                     {r.isPublished ? (
                       <span className="badge bg-emerald-50 text-emerald-800 ring-emerald-200">Satışta</span>
                     ) : (
-                      <span className="badge bg-stone-100 text-stone-600 ring-stone-200">Yalnız kasada</span>
+                      <span className="badge bg-cream text-ink/65 ring-ink/10">Yalnız kasada</span>
                     )}
                   </td>
                 </tr>

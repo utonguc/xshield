@@ -46,12 +46,12 @@ export function ImagePicker({ name, current, label = "Görsel" }: { name: string
     <div>
       <span className="label">{label}</span>
       <div className="flex items-center gap-4">
-        <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-stone-100 ring-1 ring-stone-200">
+        <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-cream ring-1 ring-ink/10">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={preview} alt="" className="size-full object-cover" />
           ) : (
-            <span className="text-xs text-stone-400">Görsel yok</span>
+            <span className="text-xs text-ink/40">Görsel yok</span>
           )}
         </div>
         <div className="flex flex-col gap-2">

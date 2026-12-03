@@ -49,7 +49,7 @@ export function ResetPassword({ userId }: { userId: string }) {
   const [state, action] = useActionState(resetPasswordAction.bind(null, userId), undefined);
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="text-xs font-medium text-stone-600 hover:underline">
+      <button type="button" onClick={() => setOpen(true)} className="text-xs font-medium text-ink/65 hover:underline">
         Şifre değiştir
       </button>
     );

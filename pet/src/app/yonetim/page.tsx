@@ -55,7 +55,7 @@ export default async function AdminPage() {
     <div className="mx-auto max-w-6xl px-4 py-6">
       <header className="mb-6 flex items-center justify-between">
         <Logo href="/yonetim" />
-        <span className="text-sm text-stone-500">Platform yönetimi</span>
+        <span className="text-sm text-ink/55">Platform yönetimi</span>
       </header>
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Mağaza" value={rows.length} hint={`${rows.filter((r) => r.status === "active").length} aktif`} />
@@ -82,15 +82,15 @@ export default async function AdminPage() {
                   <Link href={`/${r.slug}`} target="_blank" className="font-medium hover:underline">
                     {r.name}
                   </Link>
-                  <span className="block text-xs text-stone-500">
+                  <span className="block text-xs text-ink/55">
                     /{r.slug} · {displayPhone(r.phone)} · {formatDate(r.createdAt)}
                   </span>
                   {r.domains && <span className="block text-xs text-brand-700">🌐 {r.domains}</span>}
                 </td>
-                <td className="hidden text-stone-600 md:table-cell">{[r.district, r.city].filter(Boolean).join(", ") || "—"}</td>
+                <td className="hidden text-ink/65 md:table-cell">{[r.district, r.city].filter(Boolean).join(", ") || "—"}</td>
                 <td className="text-right tabular-nums">{r.products}</td>
                 <td className="text-right tabular-nums">
-                  {r.orders30} <span className="text-xs text-stone-500">({r.online30} online)</span>
+                  {r.orders30} <span className="text-xs text-ink/55">({r.online30} online)</span>
                 </td>
                 <td className="text-right tabular-nums">{formatTL(r.gmv30)}</td>
                 <td>

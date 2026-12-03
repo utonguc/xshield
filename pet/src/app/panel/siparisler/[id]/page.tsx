@@ -49,14 +49,14 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
         <div>
-          <Link href="/panel/siparisler" className="text-sm text-stone-500 hover:text-ink">
+          <Link href="/panel/siparisler" className="text-sm text-ink/55 hover:text-ink">
             ← Siparişler
           </Link>
           <h1 className="mt-1 flex items-center gap-3 text-2xl font-bold tracking-tight">
             {isOnline ? "Sipariş" : "Satış"} #{order.number}
             <span className={`badge text-sm ${ORDER_STATUS_TONE[order.status]}`}>{ORDER_STATUS_LABELS[order.status]}</span>
           </h1>
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-ink/55">
             {formatDateTime(order.createdAt)} · {isOnline ? "Online mağaza" : "Mağaza kasası"}
           </p>
         </div>
@@ -65,7 +65,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
 
       {next.length > 0 && (
         <section className="card p-5 print:hidden">
-          <h2 className="mb-3 text-sm font-semibold text-stone-600">Siparişi ilerlet</h2>
+          <h2 className="mb-3 text-sm font-semibold text-ink/65">Siparişi ilerlet</h2>
           <StatusButtons orderId={order.id} next={next} fulfillment={order.fulfillment} />
         </section>
       )}
@@ -86,7 +86,7 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
                 <tr key={i.id}>
                   <td>
                     {i.productName}
-                    {i.variantName && <span className="text-stone-500"> · {i.variantName}</span>}
+                    {i.variantName && <span className="text-ink/55"> · {i.variantName}</span>}
                   </td>
                   <td className="text-right tabular-nums">{formatQty(i.qty, i.unit)}</td>
                   <td className="text-right tabular-nums">{formatTL(i.unitPrice)}</td>
@@ -95,20 +95,20 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
               ))}
             </tbody>
           </table>
-          <dl className="space-y-1 border-t border-stone-200 px-4 py-3 text-sm">
+          <dl className="space-y-1 border-t border-ink/10 px-4 py-3 text-sm">
             <div className="flex justify-between">
-              <dt className="text-stone-600">Ara toplam</dt>
+              <dt className="text-ink/65">Ara toplam</dt>
               <dd className="tabular-nums">{formatTL(order.subtotal)}</dd>
             </div>
             {Number(order.deliveryFee) > 0 && (
               <div className="flex justify-between">
-                <dt className="text-stone-600">Teslimat ücreti</dt>
+                <dt className="text-ink/65">Teslimat ücreti</dt>
                 <dd className="tabular-nums">{formatTL(order.deliveryFee)}</dd>
               </div>
             )}
             {Number(order.discount) > 0 && (
               <div className="flex justify-between">
-                <dt className="text-stone-600">İndirim</dt>
+                <dt className="text-ink/65">İndirim</dt>
                 <dd className="tabular-nums">−{formatTL(order.discount)}</dd>
               </div>
             )}
@@ -136,8 +136,8 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
               )}
               <p className="hidden print:block">{displayPhone(order.customerPhone)}</p>
               {order.fulfillment === "delivery" && (
-                <div className="border-t border-stone-100 pt-2">
-                  <p className="text-xs font-semibold text-stone-500 uppercase">Teslimat adresi {o.zone && `· ${o.zone}`}</p>
+                <div className="border-t border-ink/5 pt-2">
+                  <p className="text-xs font-semibold text-ink/55 uppercase">Teslimat adresi {o.zone && `· ${o.zone}`}</p>
                   <p className="whitespace-pre-line">{order.address}</p>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.address ?? "")}`}
@@ -151,8 +151,8 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
               )}
               {order.fulfillment === "pickup" && <p className="rounded-lg bg-violet-50 px-3 py-2 text-violet-900">Müşteri mağazadan teslim alacak.</p>}
               {order.note && (
-                <div className="border-t border-stone-100 pt-2">
-                  <p className="text-xs font-semibold text-stone-500 uppercase">Sipariş notu</p>
+                <div className="border-t border-ink/5 pt-2">
+                  <p className="text-xs font-semibold text-ink/55 uppercase">Sipariş notu</p>
                   <p className="whitespace-pre-line">{order.note}</p>
                 </div>
               )}
@@ -205,18 +205,18 @@ export default async function OrderDetailPage({ params }: PageProps<"/panel/sipa
 
           <section className="card p-5 text-sm print:hidden">
             <h2 className="mb-3 font-semibold">Geçmiş</h2>
-            <ol className="space-y-3 border-l-2 border-stone-200 pl-4">
+            <ol className="space-y-3 border-l-2 border-ink/10 pl-4">
               {events.map((e, i) => {
                 // Durumu değiştirmeyen olaylar (kurye ataması, ödeme) yalnızca notuyla gösterilir.
                 const statusChanged = i === 0 || events[i - 1].status !== e.status;
                 return (
                   <li key={e.id}>
                     <p className="font-medium">{statusChanged ? ORDER_STATUS_LABELS[e.status] : e.note}</p>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-ink/55">
                       {formatDateTime(e.createdAt)}
                       {e.user && ` · ${e.user}`}
                     </p>
-                    {statusChanged && e.note && <p className="text-xs text-stone-600">{e.note}</p>}
+                    {statusChanged && e.note && <p className="text-xs text-ink/65">{e.note}</p>}
                   </li>
                 );
               })}

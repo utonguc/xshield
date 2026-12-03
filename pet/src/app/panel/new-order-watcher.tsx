@@ -58,7 +58,7 @@ export function NewOrderWatcher({ initial }: { initial: number }) {
       <Link href="/panel/siparisler" onClick={() => setAlert(0)} className="btn-primary btn-sm">
         Gör
       </Link>
-      <button onClick={() => setAlert(0)} className="text-stone-400 hover:text-white" aria-label="Kapat">
+      <button onClick={() => setAlert(0)} className="text-white/50 hover:text-white" aria-label="Kapat">
         ✕
       </button>
     </div>

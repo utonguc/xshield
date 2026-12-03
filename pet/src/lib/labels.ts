@@ -27,7 +27,7 @@ export const ORDER_STATUS_TONE: Record<OrderStatus, string> = {
   on_the_way: "bg-indigo-100 text-indigo-900 ring-indigo-300",
   delivered: "bg-emerald-100 text-emerald-900 ring-emerald-300",
   completed: "bg-emerald-100 text-emerald-900 ring-emerald-300",
-  cancelled: "bg-stone-200 text-stone-700 ring-stone-300",
+  cancelled: "bg-ink/10 text-ink/70 ring-ink/15",
 };
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {

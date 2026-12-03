@@ -26,7 +26,7 @@ export default async function DomainPage() {
     <div className="space-y-6">
       <section className="card space-y-3 p-5">
         <h2 className="font-semibold">Kendi alan adınız</h2>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-ink/65">
           Mağazanız <strong>pet.xshield.com.tr/{me.tenant.slug}</strong> adresinde zaten yayında. Kendi alan adınızı (ör.{" "}
           <strong>www.patilerpetshop.com</strong>) bağlarsanız müşterileriniz mağazanızı doğrudan o adresten açar; platform adresi de çalışmaya devam eder.
         </p>
@@ -41,10 +41,10 @@ export default async function DomainPage() {
         const st = STATUS[d.status];
         return (
           <section key={d.id} className="card overflow-hidden">
-            <header className="flex flex-wrap items-center gap-3 border-b border-stone-100 px-5 py-4">
+            <header className="flex flex-wrap items-center gap-3 border-b border-ink/5 px-5 py-4">
               <p className="font-mono font-semibold">{d.domain}</p>
               <span className={`badge ${st.tone}`}>{st.label}</span>
-              {d.sslStatus && <span className="badge bg-stone-50 text-stone-700 ring-stone-200">{SSL_LABELS[d.sslStatus] ?? d.sslStatus}</span>}
+              {d.sslStatus && <span className="badge bg-cream/50 text-ink/75 ring-ink/10">{SSL_LABELS[d.sslStatus] ?? d.sslStatus}</span>}
               {(d.status === "verified" || d.status === "active") && (
                 <a href={`https://${d.domain}`} target="_blank" rel="noopener" className="text-sm font-medium text-brand-700 hover:underline">
                   Aç ↗
@@ -55,11 +55,11 @@ export default async function DomainPage() {
               </form>
             </header>
             <div className="space-y-4 p-5 text-sm">
-              <p className="text-stone-600">
+              <p className="text-ink/65">
                 Alan adınızı aldığınız firmanın (Natro, İsimtescil, GoDaddy, Cloudflare vb.) DNS yönetim ekranına şu iki kaydı ekleyin, ardından
                 “Kontrol et”e basın:
               </p>
-              <div className="overflow-x-auto rounded-xl ring-1 ring-stone-200">
+              <div className="overflow-x-auto rounded-xl ring-1 ring-ink/10">
                 <table className="table-base">
                   <thead>
                     <tr>
@@ -78,7 +78,7 @@ export default async function DomainPage() {
                       <td>
                         <CopyValue value={txtValue(t.token ?? "")} />
                       </td>
-                      <td className="text-stone-500">Alan adının size ait olduğunu doğrular</td>
+                      <td className="text-ink/55">Alan adının size ait olduğunu doğrular</td>
                     </tr>
                     <tr>
                       <td className="font-mono">CNAME</td>
@@ -88,7 +88,7 @@ export default async function DomainPage() {
                       <td>
                         <CopyValue value={target} />
                       </td>
-                      <td className="text-stone-500">Ziyaretçileri mağazanıza yönlendirir</td>
+                      <td className="text-ink/55">Ziyaretçileri mağazanıza yönlendirir</td>
                     </tr>
                   </tbody>
                 </table>
@@ -101,7 +101,7 @@ export default async function DomainPage() {
               {d.lastError && <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-900 ring-1 ring-amber-200">Son kontrol: {d.lastError}</p>}
               <div className="flex flex-wrap items-start gap-4">
                 <VerifyButton domainId={d.id} />
-                {d.lastCheckedAt && <p className="pt-1.5 text-xs text-stone-500">Son kontrol {formatDateTime(d.lastCheckedAt)}</p>}
+                {d.lastCheckedAt && <p className="pt-1.5 text-xs text-ink/55">Son kontrol {formatDateTime(d.lastCheckedAt)}</p>}
               </div>
             </div>
           </section>

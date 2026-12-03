@@ -66,12 +66,12 @@ export default async function StockPage({ searchParams }: PageProps<"/panel/stok
         <input name="q" defaultValue={q} className="input max-w-xs" placeholder="Ürün adı veya barkod" />
         <input type="hidden" name="filtre" value={filter} />
         <button className="btn-ghost">Ara</button>
-        <div className="ml-auto flex gap-1 rounded-xl bg-stone-100 p-1">
+        <div className="ml-auto flex gap-1 rounded-xl bg-cream p-1">
           {Object.entries(FILTERS).map(([k, v]) => (
             <Link
               key={k}
               href={`/panel/stok?filtre=${k}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${filter === k ? "bg-white shadow-sm" : "text-stone-600"}`}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${filter === k ? "bg-white shadow-sm" : "text-ink/65"}`}
             >
               {v}
             </Link>
@@ -92,7 +92,7 @@ export default async function StockPage({ searchParams }: PageProps<"/panel/stok
           <tbody>
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="py-8 text-center text-stone-500">
+                <td colSpan={5} className="py-8 text-center text-ink/55">
                   Kayıt yok.
                 </td>
               </tr>
@@ -100,14 +100,14 @@ export default async function StockPage({ searchParams }: PageProps<"/panel/stok
             {rows.map((r) => {
               const qn = Number(r.qty);
               return (
-                <tr key={r.id} className="hover:bg-stone-50">
+                <tr key={r.id} className="hover:bg-cream/50">
                   <td>
                     <Link href={`/panel/urunler/${r.productId}`} className="font-medium hover:underline">
                       {r.name}
                     </Link>
-                    {r.variant && <span className="text-stone-500"> · {r.variant}</span>}
+                    {r.variant && <span className="text-ink/55"> · {r.variant}</span>}
                   </td>
-                  <td className="hidden font-mono text-xs text-stone-500 sm:table-cell">{r.barcode ?? "—"}</td>
+                  <td className="hidden font-mono text-xs text-ink/55 sm:table-cell">{r.barcode ?? "—"}</td>
                   <td
                     className={`text-right font-semibold whitespace-nowrap tabular-nums ${
                       qn <= 0 ? "text-red-700" : qn <= Number(r.threshold) ? "text-amber-700" : ""
@@ -115,7 +115,7 @@ export default async function StockPage({ searchParams }: PageProps<"/panel/stok
                   >
                     {formatQty(r.qty, r.unit)}
                   </td>
-                  <td className="hidden text-right text-stone-500 tabular-nums md:table-cell">{r.cost == null ? "—" : formatTL(r.cost)}</td>
+                  <td className="hidden text-right text-ink/55 tabular-nums md:table-cell">{r.cost == null ? "—" : formatTL(r.cost)}</td>
                   <td className="text-right tabular-nums">{formatTL(r.price)}</td>
                 </tr>
               );

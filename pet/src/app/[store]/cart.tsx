@@ -87,12 +87,12 @@ export function useCart() {
 export function CartButton() {
   const { base, count } = useCart();
   return (
-    <Link href={`${base}/sepet`} className="relative inline-flex items-center gap-2 rounded-xl bg-ink px-3.5 py-2 text-sm font-semibold text-white hover:bg-stone-800">
+    <Link href={`${base}/sepet`} className="relative inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white shadow-[0_3px_0_0_#10241f] hover:bg-ink-soft">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5" aria-hidden>
         <path d="M6 6h15l-1.5 9h-12L6 6Zm0 0L5 3H2m6 18a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="hidden sm:inline">Sepet</span>
-      {count > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-xs font-bold">{count}</span>}
+      {count > 0 && <span className="absolute -top-1.5 -right-1.5 grid size-6 place-items-center rounded-full bg-sun text-xs font-extrabold text-ink ring-2 ring-paper">{count}</span>}
     </Link>
   );
 }
@@ -102,26 +102,49 @@ export function AddToCartButton({
   disabled,
   className = "btn-primary w-full",
   children = "Sepete ekle",
+  compact = false,
+  ariaLabel,
 }: {
   item: CartItem;
   disabled?: boolean;
   className?: string;
   children?: React.ReactNode;
+  /** Yuvarlak "+" düğme (ürün kartı) */
+  compact?: boolean;
+  ariaLabel?: string;
 }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
+  const label = disabled ? "Tükendi" : added ? "Eklendi ✓" : children;
   return (
     <button
       type="button"
       disabled={disabled}
       className={className}
+      aria-label={compact ? (disabled ? "Tükendi" : ariaLabel) : undefined}
+      title={compact ? (disabled ? "Tükendi" : "Sepete ekle") : undefined}
       onClick={() => {
         add(item);
         setAdded(true);
         setTimeout(() => setAdded(false), 1400);
       }}
     >
-      {disabled ? "Tükendi" : added ? "Eklendi ✓" : children}
+      {compact ? (
+        added ? (
+          <span aria-hidden>✓</span>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="size-5" aria-hidden>
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        )
+      ) : (
+        label
+      )}
+      {compact && (
+        <span className="sr-only" role="status">
+          {added ? "Sepete eklendi" : ""}
+        </span>
+      )}
     </button>
   );
 }

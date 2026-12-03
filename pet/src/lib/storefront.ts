@@ -10,6 +10,7 @@ export type CatalogCard = {
   name: string;
   brand: string | null;
   imagePath: string | null;
+  petType: PetType;
   minPrice: number;
   compareAt: number | null;
   discountPct: number | null;
@@ -28,6 +29,7 @@ export async function getCatalog(tenantId: string, f: { q?: string; petType?: Pe
       name: products.name,
       brand: products.brand,
       imagePath: products.imagePath,
+      petType: products.petType,
       minPrice: sql<string>`min(${variants.price})`,
       // Üstü çizili fiyat yalnızca tek seçenekli üründe; rozet ise her seçeneğin kendi indirimine göre.
       compareAt: sql<string | null>`case when count(*) = 1 then max(${variants.compareAtPrice}) end`,
