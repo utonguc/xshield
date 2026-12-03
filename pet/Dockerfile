@@ -21,6 +21,8 @@ ENV NODE_ENV=production \
 
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+# Statik görseller (ör. tanıtım sayfasındaki ekran görüntüleri)
+COPY --from=build --chown=node:node /app/public ./public
 # Migration betiği ve SQL dosyaları + migrator'ın ihtiyaç duyduğu paketlerin tamamı
 COPY --from=build --chown=node:node /app/drizzle ./drizzle
 COPY --from=build --chown=node:node /app/scripts/migrate.mjs ./scripts/migrate.mjs
