@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 // Çalışma anında belirlenen dizin; derleyicinin tüm projeyi pakete katmaması için izlemeden hariç.
@@ -36,6 +36,27 @@ export const isSafeUploadPath = (p: string) => SAFE_PATH.test(p);
 export async function removeImage(rel: string | null | undefined) {
   if (!rel || !isSafeUploadPath(rel)) return;
   await unlink(path.join(/*turbopackIgnore: true*/ UPLOAD_DIR, rel)).catch(() => {});
+}
+
+/** Ortak ürün havuzunun görselleri bu sabit klasörde durur (bir mağazaya ait değildir). */
+export const CATALOG_OWNER = "00000000-0000-0000-0000-000000000000";
+
+/**
+ * Var olan bir görselin kopyasını başka bir sahibin klasörüne alır (havuz → mağaza ya da
+ * mağaza → havuz). Kaynak silinse/değişse bile kopya etkilenmez. Kaynak yoksa null döner.
+ */
+export async function copyImage(rel: string | null | undefined, ownerId: string): Promise<string | null> {
+  if (!rel || !isSafeUploadPath(rel)) return null;
+  const ext = rel.split(".").pop()!;
+  const dir = path.join(/*turbopackIgnore: true*/ UPLOAD_DIR, ownerId);
+  await mkdir(dir, { recursive: true });
+  const name = `${randomUUID()}.${ext}`;
+  try {
+    await copyFile(path.join(/*turbopackIgnore: true*/ UPLOAD_DIR, rel), path.join(/*turbopackIgnore: true*/ dir, name));
+  } catch {
+    return null;
+  }
+  return `${ownerId}/${name}`;
 }
 
 export const imageUrl = (rel: string | null | undefined) => (rel ? `/dosya/${rel}` : null);

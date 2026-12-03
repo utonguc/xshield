@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useCallback, useState } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BarcodeScanner } from "@/components/barcode-scanner";
 import { FormMessage, SubmitButton } from "@/components/form";
@@ -22,6 +22,8 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
   const [newCat, setNewCat] = useState(false);
   const [scanFor, setScanFor] = useState<string | null>(null);
   const [notice, setNotice] = useState<React.ReactNode>(null);
+  // Ortak havuzdan önerilen görsel (kaydedilince sunucu bunun kopyasını mağazaya alır)
+  const [poolImage, setPoolImage] = useState<{ barcode: string; url: string } | null>(null);
 
   const setV = (key: string, patch: Partial<VariantDraft>) =>
     setP((x) => ({ ...x, variants: x.variants.map((v) => (v.key === key ? { ...v, ...patch } : v)) }));
@@ -37,21 +39,45 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
           </>,
         );
       } else if (r.kind === "catalog") {
+        // Ürünü tanımlayan her şey havuzdan gelir; yalnızca boş alanlar doldurulur.
+        const price = r.suggestedPrice != null ? r.suggestedPrice.toFixed(2).replace(".", ",") : "";
         setP((x) => ({
           ...x,
           name: x.name || r.name,
           brand: x.brand || r.brand || "",
           petType: x.petType === "genel" && r.petType ? r.petType : x.petType,
           categoryId: x.categoryId || categories.find((c) => c.name === r.categoryName)?.id || "",
+          description: x.description || r.description || "",
           variants: x.variants.map((v) =>
-            v.key === key ? { ...v, name: v.name || r.variantName || "", unit: (r.unit as "adet" | "kg") || v.unit } : v,
+            v.key === key
+              ? { ...v, name: v.name || r.variantName || "", unit: v.id ? v.unit : (r.unit as "adet" | "kg") || v.unit, price: v.price || price }
+              : v,
           ),
         }));
-        setNotice("Barkod ortak katalogda bulundu; ürün bilgileri dolduruldu. Fiyat ve stok size özel, lütfen girin.");
+        if (r.imageUrl && !draft.imageUrl) setPoolImage({ barcode: code.trim(), url: r.imageUrl });
+        setNotice(
+          <>
+            <strong>Bu ürün ortak havuzda kayıtlı</strong>
+            {r.storeCount > 0 && ` (${r.storeCount} mağaza satıyor)`}. Ürün adı, açıklama{r.imageUrl ? ", görsel" : ""}
+            {price ? " ve önerilen fiyat" : ""} dolduruldu.{" "}
+            {price ? "Fiyatı kontrol edip stok adedini girmeniz yeterli." : "Fiyatı ve stok adedini girmeniz yeterli."}
+          </>,
+        );
+        // Mağazaya kalan tek iş: stok adedi
+        setTimeout(() => document.getElementById(`${key}-f7`)?.focus(), 50);
       } else setNotice(null);
     },
-    [categories, draft.id],
+    [categories, draft.id, draft.imageUrl],
   );
+
+  // Kasada/stokta tanınmayan barkoddan "yeni ürün olarak ekle" ile gelindiyse havuza hemen bak.
+  const autoLooked = useRef(false);
+  useEffect(() => {
+    const first = draft.variants[0];
+    if (autoLooked.current || draft.id || !first?.barcode) return;
+    autoLooked.current = true;
+    lookup(first.key, first.barcode);
+  }, [draft, lookup]);
 
   const payload = JSON.stringify(
     p.variants.map((v) => ({
@@ -279,7 +305,14 @@ export function ProductForm({ draft, categories }: { draft: ProductDraft; catego
 
       <aside className="space-y-6">
         <section className="card space-y-4 p-5">
-          <ImagePicker name="image" current={p.imageUrl} label="Ürün görseli" />
+          <ImagePicker
+            name="image"
+            current={p.imageUrl}
+            label="Ürün görseli"
+            suggested={poolImage?.url ?? null}
+            onSuggestedRemoved={() => setPoolImage(null)}
+          />
+          {poolImage && <input type="hidden" name="catalogBarcode" value={poolImage.barcode} />}
           <label className="flex items-start gap-3 rounded-xl bg-cream/50 p-3 text-sm">
             <input type="checkbox" name="isPublished" checked={p.isPublished} onChange={(e) => setP({ ...p, isPublished: e.target.checked })} className="mt-0.5" />
             <span>

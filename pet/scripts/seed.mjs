@@ -23,20 +23,20 @@ const CATS = ["Kedi Maması", "Köpek Maması", "Yaş Mama & Konserve", "Ödül 
 
 // [ad, marka, tür, kategori, [[seçenek, barkod, birim, fiyat, eskiFiyat, alış, stok, skt]]]
 const PRODUCTS = [
-  ["Yetişkin Kedi Maması Tavuklu", "Mırmır", "kedi", "Kedi Maması", [["1,5 kg", "8690000000017", "adet", 389.9, null, 290, 14, 200], ["3 kg", "8690000000024", "adet", 649.9, 699.9, 480, 9, 200], ["15 kg", "8690000000031", "adet", 2449.9, null, 1890, 3, 200]]],
-  ["Kısırlaştırılmış Kedi Maması Somonlu", "Mırmır", "kedi", "Kedi Maması", [["2 kg", "8690000000048", "adet", 589.9, null, 430, 6, 25]]],
+  ["Yetişkin Kedi Maması Tavuklu", "Mırmır", "kedi", "Kedi Maması", [["1,5 kg", "8690000000012", "adet", 389.9, null, 290, 14, 200], ["3 kg", "8690000000029", "adet", 649.9, 699.9, 480, 9, 200], ["15 kg", "8690000000036", "adet", 2449.9, null, 1890, 3, 200]]],
+  ["Kısırlaştırılmış Kedi Maması Somonlu", "Mırmır", "kedi", "Kedi Maması", [["2 kg", "8690000000043", "adet", 589.9, null, 430, 6, 25]]],
   ["Açık Kedi Maması (Tavuklu)", "Mırmır", "kedi", "Kedi Maması", [["Açık (kg)", null, "kg", 219.9, null, 150, 18.5, null]]],
-  ["Yetişkin Köpek Maması Kuzulu", "Havhav", "kopek", "Köpek Maması", [["3 kg", "8690000000055", "adet", 529.9, null, 395, 8, 300], ["15 kg", "8690000000062", "adet", 1899.9, 2099.9, 1450, 2, 300]]],
-  ["Yavru Köpek Maması Tavuklu", "Havhav", "kopek", "Köpek Maması", [["3 kg", "8690000000079", "adet", 579.9, null, 420, 5, 150]]],
-  ["Kedi Konservesi Ton Balıklı 400 g", "Mırmır", "kedi", "Yaş Mama & Konserve", [["", "8690000000086", "adet", 64.9, null, 42, 48, 18]]],
-  ["Kedi Ödül Çubukları Somonlu 3'lü", "PatiPlus", "kedi", "Ödül & Atıştırmalık", [["", "8690000000093", "adet", 49.9, null, 31, 30, 120]]],
-  ["Topaklanan Bentonit Kedi Kumu", "KumKum", "kedi", "Kedi Kumu", [["5 L", "8690000000109", "adet", 129.9, null, 85, 20, null], ["10 L", "8690000000116", "adet", 229.0, null, 150, 3, null]]],
-  ["Tüy Top Kedi Oyuncağı 3'lü", "PatiPlus", "kedi", "Oyuncak", [["", "8690000000123", "adet", 59.9, null, 25, 15, null]]],
-  ["Ayarlanabilir Göğüs Tasması", "Gezgin", "kopek", "Tasma & Gezdirme", [["S", "8690000000130", "adet", 299.0, null, 160, 4, null], ["M", "8690000000147", "adet", 349.0, null, 185, 7, null], ["L", "8690000000154", "adet", 399.0, null, 210, 0, null]]],
-  ["Havalandırmalı Kedi Taşıma Çantası", "Gezgin", "kedi", "Taşıma Çantası", [["", "8690000000161", "adet", 749.0, 899.0, 480, 5, null]]],
-  ["Pati Temizleme Mendili 80'li", "PatiPlus", "genel", "Bakım & Hijyen", [["", "8690000000178", "adet", 89.9, null, 55, 22, null]]],
-  ["Köpek Parfümü Pudra Kokulu 100 ml", "PatiPlus", "kopek", "Parfüm & Şampuan", [["", "8690000000185", "adet", 139.9, null, 80, 9, null]]],
-  ["Kedi Şampuanı Hassas Ciltler 250 ml", "PatiPlus", "kedi", "Parfüm & Şampuan", [["", "8690000000192", "adet", 159.9, null, 95, 6, null]]],
+  ["Yetişkin Köpek Maması Kuzulu", "Havhav", "kopek", "Köpek Maması", [["3 kg", "8690000000050", "adet", 529.9, null, 395, 8, 300], ["15 kg", "8690000000067", "adet", 1899.9, 2099.9, 1450, 2, 300]]],
+  ["Yavru Köpek Maması Tavuklu", "Havhav", "kopek", "Köpek Maması", [["3 kg", "8690000000074", "adet", 579.9, null, 420, 5, 150]]],
+  ["Kedi Konservesi Ton Balıklı 400 g", "Mırmır", "kedi", "Yaş Mama & Konserve", [["", "8690000000081", "adet", 64.9, null, 42, 48, 18]]],
+  ["Kedi Ödül Çubukları Somonlu 3'lü", "PatiPlus", "kedi", "Ödül & Atıştırmalık", [["", "8690000000098", "adet", 49.9, null, 31, 30, 120]]],
+  ["Topaklanan Bentonit Kedi Kumu", "KumKum", "kedi", "Kedi Kumu", [["5 L", "8690000000104", "adet", 129.9, null, 85, 20, null], ["10 L", "8690000000111", "adet", 229.0, null, 150, 3, null]]],
+  ["Tüy Top Kedi Oyuncağı 3'lü", "PatiPlus", "kedi", "Oyuncak", [["", "8690000000128", "adet", 59.9, null, 25, 15, null]]],
+  ["Ayarlanabilir Göğüs Tasması", "Gezgin", "kopek", "Tasma & Gezdirme", [["S", "8690000000135", "adet", 299.0, null, 160, 4, null], ["M", "8690000000142", "adet", 349.0, null, 185, 7, null], ["L", "8690000000159", "adet", 399.0, null, 210, 0, null]]],
+  ["Havalandırmalı Kedi Taşıma Çantası", "Gezgin", "kedi", "Taşıma Çantası", [["", "8690000000166", "adet", 749.0, 899.0, 480, 5, null]]],
+  ["Pati Temizleme Mendili 80'li", "PatiPlus", "genel", "Bakım & Hijyen", [["", "8690000000173", "adet", 89.9, null, 55, 22, null]]],
+  ["Köpek Parfümü Pudra Kokulu 100 ml", "PatiPlus", "kopek", "Parfüm & Şampuan", [["", "8690000000180", "adet", 139.9, null, 80, 9, null]]],
+  ["Kedi Şampuanı Hassas Ciltler 250 ml", "PatiPlus", "kedi", "Parfüm & Şampuan", [["", "8690000000197", "adet", 159.9, null, 95, 6, null]]],
 ];
 
 const ZONES = [

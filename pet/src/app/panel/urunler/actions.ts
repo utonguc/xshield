@@ -10,7 +10,8 @@ import type { FormState } from "@/components/form";
 import { requireMember } from "@/lib/auth";
 import { slugify } from "@/lib/format";
 import { applyStockChange } from "@/lib/stock";
-import { removeImage, saveImage, UploadError } from "@/lib/uploads";
+import { resolveCatalog } from "@/lib/catalog";
+import { CATALOG_OWNER, copyImage, imageUrl, removeImage, saveImage, UploadError } from "@/lib/uploads";
 
 const money = z.coerce.number().min(0, "Fiyat negatif olamaz.").max(10_000_000);
 const optMoney = z.preprocess((v) => (v === "" || v == null ? null : v), money.nullable());
@@ -97,6 +98,15 @@ export async function saveProductAction(productId: string | null, _: FormState, 
   }
   const removeOld = formData.get("removeImage") === "1" || !!imagePath;
 
+  // Ortak havuzdan önerilen görsel: mağaza kendi görselini seçmediyse ve kaldırmadıysa
+  // havuzdakinin KOPYASI alınır (kaynak sonradan değişse/silinse de etkilenmez).
+  // Görsel istemciden gelen yola göre değil, barkoddan sunucuda yeniden bulunur.
+  const catalogBarcode = String(formData.get("catalogBarcode") ?? "").trim();
+  if (!imagePath && formData.get("removeImage") !== "1" && !existing?.imagePath && catalogBarcode && d.variants.some((v) => v.barcode === catalogBarcode)) {
+    imagePath = await copyImage((await resolveCatalog(catalogBarcode, t))?.imagePath, t);
+  }
+  const finalImage = imagePath ?? (removeOld ? null : (existing?.imagePath ?? null));
+
   let categoryId = d.categoryId;
   const savedId = await db.transaction(async (tx) => {
     if (d.newCategory) {
@@ -176,16 +186,48 @@ export async function saveProductAction(productId: string | null, _: FormState, 
       }
     }
 
-    // Ortak barkod kataloğunu besle (yalnızca ad/marka bilgisi; fiyat/stok paylaşılmaz).
+    // Ortak ürün havuzunu besle: ürünü tanımlayan bilgiler (ad, marka, açıklama, görsel...).
+    // Fiyat ve stok paylaşılmaz. İlk kaydeden belirler; sonrakiler yalnızca BOŞ alanları
+    // doldurabilir, böylece kimse herkesin kaydını bozamaz.
     const categoryName = categoryId
       ? (await tx.select({ name: categories.name }).from(categories).where(eq(categories.id, categoryId)))[0]?.name
       : null;
-    for (const v of d.variants)
-      if (v.barcode)
-        await tx
-          .insert(catalogItems)
-          .values({ barcode: v.barcode, name: d.name, brand: d.brand || null, variantName: v.name || null, petType: d.petType, categoryName, unit: v.unit })
-          .onConflictDoNothing();
+    const barcodesHere = d.variants.map((v) => v.barcode).filter((b): b is string => !!b);
+    const pooled = barcodesHere.length
+      ? await tx.select({ barcode: catalogItems.barcode, imagePath: catalogItems.imagePath }).from(catalogItems).where(inArray(catalogItems.barcode, barcodesHere))
+      : [];
+    for (const v of d.variants) {
+      if (!v.barcode) continue;
+      const row = pooled.find((r) => r.barcode === v.barcode);
+      // Havuzun görseli yoksa bu ürününkinin kopyası havuza alınır.
+      const poolImage = !row?.imagePath && finalImage ? await copyImage(finalImage, CATALOG_OWNER) : null;
+      await tx
+        .insert(catalogItems)
+        .values({
+          barcode: v.barcode,
+          name: d.name,
+          brand: d.brand || null,
+          variantName: v.name || null,
+          petType: d.petType,
+          categoryName,
+          unit: v.unit,
+          description: d.description || null,
+          imagePath: poolImage,
+        })
+        .onConflictDoUpdate({
+          target: catalogItems.barcode,
+          set: {
+            brand: sql`coalesce(${catalogItems.brand}, excluded.brand)`,
+            variantName: sql`coalesce(${catalogItems.variantName}, excluded.variant_name)`,
+            petType: sql`coalesce(${catalogItems.petType}, excluded.pet_type)`,
+            categoryName: sql`coalesce(${catalogItems.categoryName}, excluded.category_name)`,
+            unit: sql`coalesce(${catalogItems.unit}, excluded.unit)`,
+            description: sql`coalesce(${catalogItems.description}, excluded.description)`,
+            imagePath: sql`coalesce(${catalogItems.imagePath}, excluded.image_path)`,
+            updatedAt: new Date(),
+          },
+        });
+    }
     return pid;
   });
 
@@ -218,7 +260,19 @@ export async function deleteProductAction(productId: string) {
 
 export type BarcodeLookup =
   | { kind: "own"; productId: string; name: string }
-  | { kind: "catalog"; name: string; brand: string | null; variantName: string | null; petType: string | null; categoryName: string | null; unit: string | null }
+  | {
+      kind: "catalog";
+      name: string;
+      brand: string | null;
+      variantName: string | null;
+      petType: string | null;
+      categoryName: string | null;
+      unit: string | null;
+      description: string | null;
+      imageUrl: string | null;
+      suggestedPrice: number | null;
+      storeCount: number;
+    }
   | { kind: "none" };
 
 /** Ürün eklerken barkod okutulduğunda: önce kendi ürünleri, sonra ortak katalog. */
@@ -233,7 +287,8 @@ export async function lookupBarcodeAction(barcode: string): Promise<BarcodeLooku
     .where(and(eq(variants.tenantId, me.tenant.id), eq(variants.barcode, code)))
     .limit(1);
   if (own) return { kind: "own", ...own };
-  const [c] = await db.select().from(catalogItems).where(eq(catalogItems.barcode, code)).limit(1);
-  if (c) return { kind: "catalog", name: c.name, brand: c.brand, variantName: c.variantName, petType: c.petType, categoryName: c.categoryName, unit: c.unit };
-  return { kind: "none" };
+  const c = await resolveCatalog(code, me.tenant.id);
+  if (!c) return { kind: "none" };
+  const { imagePath, ...rest } = c;
+  return { kind: "catalog", ...rest, imageUrl: imageUrl(imagePath) };
 }

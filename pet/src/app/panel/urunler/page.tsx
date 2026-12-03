@@ -73,7 +73,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/panel/u
         <EmptyState title={q || cat ? "Aramaya uygun ürün yok" : "Henüz ürün eklemediniz"}>
           {!q && !cat && (
             <>
-              Barkod okutarak hızlıca ürün ekleyebilirsiniz; ortak katalogda olan ürünlerin adı ve markası otomatik dolar.
+              Barkod okutarak hızlıca ürün ekleyebilirsiniz; ortak havuzda olan ürünlerin adı ve markası otomatik dolar.
               <div className="mt-4">
                 <Link href="/panel/urunler/yeni" className="btn-primary">
                   İlk ürünü ekle

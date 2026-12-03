@@ -118,6 +118,9 @@ export const catalogItems = pgTable("catalog_items", {
   petType: text("pet_type"),
   categoryName: text("category_name"),
   unit: text("unit"),
+  description: text("description"),
+  // Havuzun kendi görsel kopyası (uploads/<CATALOG_OWNER>/...); mağazalar bunun kopyasını alır.
+  imagePath: text("image_path"),
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
 

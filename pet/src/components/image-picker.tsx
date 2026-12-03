@@ -23,7 +23,20 @@ async function shrink(file: File): Promise<File> {
   }
 }
 
-export function ImagePicker({ name, current, label = "Görsel" }: { name: string; current: string | null; label?: string }) {
+export function ImagePicker({
+  name,
+  current,
+  label = "Görsel",
+  suggested = null,
+  onSuggestedRemoved,
+}: {
+  name: string;
+  current: string | null;
+  label?: string;
+  /** Kendi görseli yokken gösterilecek öneri (ör. ortak ürün havuzundan). */
+  suggested?: string | null;
+  onSuggestedRemoved?: () => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(current);
   const [removed, setRemoved] = useState(false);
@@ -42,28 +55,35 @@ export function ImagePicker({ name, current, label = "Görsel" }: { name: string
     setBusy(false);
   }
 
+  const shown = preview ?? suggested;
+  const fromPool = !preview && !!suggested;
+
   return (
     <div>
       <span className="label">{label}</span>
       <div className="flex items-center gap-4">
-        <div className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-cream ring-1 ring-ink/10">
-          {preview ? (
+        <div className="relative grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-cream ring-1 ring-ink/10">
+          {shown ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview} alt="" className="size-full object-cover" />
+            <img src={shown} alt="" className="size-full object-cover" />
           ) : (
             <span className="text-xs text-ink/40">Görsel yok</span>
+          )}
+          {fromPool && (
+            <span className="absolute inset-x-0 bottom-0 bg-mint/90 py-0.5 text-center text-[10px] font-bold text-white">Ortak havuzdan</span>
           )}
         </div>
         <div className="flex flex-col gap-2">
           <label className="btn-ghost btn-sm cursor-pointer">
-            {busy ? "Hazırlanıyor…" : preview ? "Değiştir" : "Fotoğraf seç / çek"}
+            {busy ? "Hazırlanıyor…" : shown ? "Kendi fotoğrafını seç" : "Fotoğraf seç / çek"}
             <input ref={input} type="file" name={name} accept="image/jpeg,image/png,image/webp,image/*" className="sr-only" onChange={onChange} />
           </label>
-          {preview && (
+          {shown && (
             <button
               type="button"
               className="text-left text-xs font-medium text-red-700 hover:underline"
               onClick={() => {
+                if (fromPool) return onSuggestedRemoved?.();
                 if (input.current) input.current.value = "";
                 setPreview(null);
                 setRemoved(true);

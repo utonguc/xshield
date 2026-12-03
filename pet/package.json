@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-zxing.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-zxing.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -14,6 +16,7 @@
   "dependencies": {
     "@fontsource-variable/nunito": "5.3.0",
     "@fontsource/baloo-2": "5.3.0",
+    "barcode-detector": "3.2.5",
     "drizzle-orm": "0.45.4",
     "next": "16.2.3",
     "postgres": "3.4.7",

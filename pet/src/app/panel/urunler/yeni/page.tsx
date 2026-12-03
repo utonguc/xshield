@@ -16,7 +16,7 @@ export default async function NewProductPage({ searchParams }: PageProps<"/panel
     .orderBy(asc(categories.sort), asc(categories.name));
   return (
     <div>
-      <PageHeader title="Yeni ürün" description="Barkodu okutursanız ortak katalogdaki bilgiler otomatik dolar." />
+      <PageHeader title="Yeni ürün" description="Barkodu okutursanız ortak havuzdaki ürün bilgileri (ad, açıklama, görsel, fiyat önerisi) otomatik dolar; size yalnızca stok adedini girmek kalır." />
       <ProductForm
         categories={cats}
         draft={{
