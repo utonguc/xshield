@@ -368,10 +368,10 @@ export default async function Landing() {
               <h3 className="text-2xl">Esnaf</h3>
               <p className="mt-1 text-ink-soft">Tek başına ya da bir çırakla çalışan dükkân</p>
               <p className="mt-6 font-display">
-                <span className="text-5xl font-semibold">7.200 ₺</span>
-                <span className="text-lg text-ink-soft"> / yıl</span>
+                <span className="text-5xl font-semibold">600 ₺</span>
+                <span className="text-lg text-ink-soft"> / ay</span>
               </p>
-              <p className="text-sm text-ink/55">KDV hariç. Aylık 600 ₺’ye denk gelir.</p>
+              <p className="text-sm text-ink/55">Yıllık 7.200 ₺, yılda bir kez ödenir. KDV hariç.</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {["Online mağaza (pet.xshield.com.tr/…)", "Barkodlu kasa, stok ve son kullanma takibi", "Teslimat bölgeleri ve gel-al", "1 kullanıcı"].map((x) => (
                   <li key={x} className="flex gap-3">
@@ -389,10 +389,10 @@ export default async function Landing() {
               <h3 className="text-2xl">Profesyonel</h3>
               <p className="mt-1 text-white/70">Personeli ve kuryesiyle çalışan dükkân</p>
               <p className="mt-6 font-display">
-                <span className="text-5xl font-semibold">14.400 ₺</span>
-                <span className="text-lg text-white/70"> / yıl</span>
+                <span className="text-5xl font-semibold">1.200 ₺</span>
+                <span className="text-lg text-white/70"> / ay</span>
               </p>
-              <p className="text-sm text-white/55">KDV hariç. Aylık 1.200 ₺’ye denk gelir.</p>
+              <p className="text-sm text-white/55">Yıllık 14.400 ₺, yılda bir kez ödenir. KDV hariç.</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {["Esnaf paketindeki her şey", "Kendi alan adınız (www.dukkaniniz.com)", "Personel ve kurye hesapları", "Öncelikli destek"].map((x) => (
                   <li key={x} className="flex gap-3">
